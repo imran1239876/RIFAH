@@ -1,7 +1,13 @@
 import content from "./content.json" with { type: "json" };
-import { brief, esc, hero, peopleRing, portraits, type Page } from "./parts.ts";
+import { brief, esc, hero, portraits, type Page } from "./parts.ts";
 
 export const groups = content.leadership;
+
+/* wide rooms, not small groups: nobody here should be taken for the leaders */
+const PHOTOS = [
+  { src: "hall", alt: "A full hall at the Trichy chapter meeting" },
+  { src: "tumkur", alt: "Members at the Tumkur chapter meeting" },
+];
 
 export function leadership(slug: string): Page {
   const g = groups.find((x) => x.slug === slug);
@@ -23,8 +29,8 @@ export function leadership(slug: string): Page {
       title: g.title,
       sub: g.heading,
       text: g.text,
-      visual: peopleRing(g.people),
+      photo: PHOTOS[groups.indexOf(g) % 2],
     })}
-<section class="sc ppl w" id="people"><div class="side"><h2>${esc(g.title)}</h2><nav class="tb4" aria-label="Our Leadership">${tabs}</nav></div>${portraits(g.people, g.title)}</section>`,
+<section class="sc ppl w" id="people"><div class="side"><h2>Our Leadership</h2><nav class="tb4" aria-label="Our Leadership">${tabs}</nav></div>${portraits(g.people, g.title)}</section>`,
   };
 }

@@ -45,15 +45,13 @@ if (!calm && matchMedia("(hover:hover)").matches)
 all(".ring").forEach((ring) => {
   const figs = all("figure", ring),
     n = figs.length,
-    name = ring.querySelector(".rn"),
-    wide = ring.classList.contains("pho") ? 0.98 : 1.12;
+    wide = 0.98;
   let pos = 0,
     goal = 0,
     rest = 0,
     hold = false,
     wish = null,
     settle = () => {},
-    shown = -1,
     last = 0,
     live = true,
     frame = 0;
@@ -70,12 +68,6 @@ all(".ring").forEach((ring) => {
       f.style.zIndex = 20 - Math.round(s * 4);
       f.style.filter = `brightness(${1 - Math.min(s, 3) * 0.2})`;
     });
-    const k = ((Math.round(pos) % n) + n) % n;
-    if (name && k !== shown) {
-      shown = k;
-      name.children[0].textContent = figs[k].dataset.n;
-      name.children[1].textContent = figs[k].dataset.r;
-    }
   };
   const step = (t) => {
     const dt = Math.min(50, t - last);
