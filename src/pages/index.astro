@@ -9,7 +9,13 @@ import home from "@/components/rifah/home.html?raw";
 ---
 
 <RifahLayout>
-  <link slot="head" rel="preload" as="image" href="/rifah/faces.webp" />
+  <link
+    slot="head"
+    rel="preload"
+    as="image"
+    href="/rifah/faces.webp"
+    media="(min-width: 821px)"
+  />
   <Fragment set:html={home} />
   <script>
     import "@/scripts/rifah-home.js";

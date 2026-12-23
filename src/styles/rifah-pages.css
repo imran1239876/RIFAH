@@ -794,14 +794,7 @@
 }
 .pls {
   color: #fff;
-  background: linear-gradient(
-    180deg,
-    #050c2200,
-    #7a1220 30%,
-    #97161f 60%,
-    #3a0d25 88%,
-    #050c2200
-  );
+  background: radial-gradient(50% 60% at 80% 40%, #ffb84d26 0, #ffb84d00 70%);
 }
 .pls .cards {
   align-self: stretch;
