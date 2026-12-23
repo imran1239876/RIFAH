@@ -1,0 +1,10 @@
+---
+import RifahPage from "@/components/rifah/RifahPage.astro";
+import { eventsIndex } from "@/components/rifah/pages/events.ts";
+import "@/styles/rifah-events.css";
+---
+
+<RifahPage {...eventsIndex()} />
+<script>
+  import "@/scripts/rifah-events.js";
+</script>
