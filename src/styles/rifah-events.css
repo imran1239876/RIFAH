@@ -404,6 +404,8 @@
   max-height: 62svh;
   overflow-y: auto;
   overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #b9cbe2 transparent;
 }
 .cl .rws a {
   grid-template-columns: 96px minmax(0, 1fr) 18px;
