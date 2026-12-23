@@ -5,8 +5,8 @@ import {
   button,
   esc,
   hero,
-  personCard,
   photoRing,
+  spotlight,
   type Page,
 } from "./parts.ts";
 
@@ -27,6 +27,6 @@ export function about(): Page {
     })}
 <section class="sc duo w"><article data-in><div class="im"><img src="/rifah/events/31.webp" alt="RIFAH members on stage at a business meet" width="840" height="560" loading="lazy"></div><div><h2>OUR COMPANY</h2>${a.company.map((p) => `<p>${esc(p)}</p>`).join("")}<a class="go" href="/our-services">View Our Services ${ICON.arrow}</a></div></article><article data-in><div class="im"><img src="/rifah/events/4.webp" alt="RIFAH members at a chapter meeting" width="840" height="560" loading="lazy"></div><div><h2>AWESOME TEAM</h2><p>${esc(a.team)}</p><a class="go" href="${team}">Meet Our Team ${ICON.arrow}</a></div></article></section>
 <section class="sc hlp w"><h2 data-in>How can we help you today?</h2><p class="lead" data-in>${esc(a.help)}</p><div class="h3">${a.cards.map((c, i) => `<article data-in data-tilt><i>${icons[i]}</i><h3>${esc(c.t)}</h3><p>${esc(c.d)}</p></article>`).join("")}</div></section>
-<section class="sc tea w"><div class="tt"><h2 data-in>Meet our amazing team</h2><p class="lead" data-in>${esc(a.meet)}</p><div class="acts" data-in>${button(team, "Meet Our Team", "l")}</div></div><ul class="t3">${a.people.map(personCard).join("")}</ul></section>`,
+<section class="sc tea w"><div class="tt"><h2 data-in>Meet our amazing team</h2><p class="lead" data-in>${esc(a.meet)}</p><div class="acts" data-in>${button(team, "Meet Our Team", "l")}</div></div>${spotlight(a.people, "Meet our amazing team")}</section>`,
   };
 }

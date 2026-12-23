@@ -81,6 +81,9 @@ export const peopleRing = (people: Person[]): string =>
 export const photoRing = (ids: number[]): string =>
   `<div class="ring pho" aria-hidden="true">${ids.map((id) => `<figure><img src="/rifah/events/${id}.webp" alt="" width="840" height="560" draggable="false"></figure>`).join("")}</div>`;
 
-/** One person: the portrait, then a plate with the name and role below it. */
-export const personCard = (p: Person): string =>
-  `<li class="pc" data-in><span><img src="/rifah/team/${p.img}.webp" alt="${esc(p.name)}" width="440" height="550" loading="lazy"></span><div><h3>${esc(p.name)}</h3>${p.role ? `<p>${esc(p.role)}</p>` : ""}</div></li>`;
+/** People, wherever they are shown: one large on the stage, everyone beside it. */
+export const spotlight = (people: Person[], label: string): string => {
+  const first = people[0];
+  const src = (p: Person) => `/rifah/team/${p.img}.webp`;
+  return `<div class="spot n${people.length}"><div class="stage" aria-hidden="true"><div class="podium">${people.map((p, i) => `<img${i ? "" : ' class="on"'} src="${src(p)}" alt="" width="440" height="550" loading="lazy" draggable="false">`).join("")}</div><p class="who"><b>${esc(first?.name ?? "")}</b><span>${esc(first?.role ?? "")}</span></p></div><ul class="crew" aria-label="${esc(label)}">${people.map((p, i) => `<li><button type="button" aria-pressed="${i === 0}"><img src="${src(p)}" alt="" width="440" height="550" loading="lazy"><span><b>${esc(p.name)}</b>${p.role ? `<small>${esc(p.role)}</small>` : ""}</span></button></li>`).join("")}</ul></div>`;
+};

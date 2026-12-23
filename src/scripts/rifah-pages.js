@@ -470,28 +470,88 @@ if (tabs.length) {
   addEventListener("hashchange", () => fromHash() && pick(fromHash()));
 }
 
-/* ---------- member slider ---------- */
-const track = document.querySelector(".pg"),
-  arrows = document.querySelector(".par");
-if (track && arrows) {
-  const [back, next] = arrows.children;
-  const mark = () => {
-    const end = track.scrollWidth - track.clientWidth;
-    arrows.classList.toggle("on", end > 8);
-    back.disabled = track.scrollLeft < 8;
-    next.disabled = track.scrollLeft > end - 8;
+/* ---------- people: one large on the stage, everyone beside it ---------- */
+all(".spot").forEach((spot) => {
+  const big = all(".podium img", spot),
+    keys = all(".crew button", spot),
+    crew = spot.querySelector(".crew"),
+    stage = spot.querySelector(".stage"),
+    who = spot.querySelector(".who"),
+    n = keys.length;
+  let now = 0,
+    held = false,
+    seen = false,
+    until = 0;
+  const put = (i) => {
+    now = (i + n) % n;
+    big.forEach((el, k) => {
+      el.className =
+        k === now
+          ? "on"
+          : k === (now + 1) % n
+            ? "nx"
+            : k === (now - 1 + n) % n
+              ? "pv"
+              : "";
+    });
+    keys.forEach((el, k) => el.setAttribute("aria-pressed", k === now));
+    who.children[0].textContent = keys[now].querySelector("b").textContent;
+    who.children[1].textContent =
+      keys[now].querySelector("small")?.textContent || "";
+    who.classList.remove("rise-name");
+    void who.offsetWidth;
+    if (!calm) who.classList.add("rise-name");
   };
-  const go = (way) => {
-    const card = track.children[0].offsetWidth + 20;
-    const step = Math.max(1, Math.floor(track.clientWidth / card) - 2) * card;
-    track.scrollBy({ left: way * step, behavior: calm ? "auto" : "smooth" });
-  };
-  back.onclick = () => go(-1);
-  next.onclick = () => go(1);
-  track.addEventListener("scroll", mark, { passive: true });
-  addEventListener("resize", mark);
-  mark();
-}
+  const pick = (i) => i !== now && put(i);
+  keys.forEach((el, i) => {
+    el.addEventListener(
+      "pointerenter",
+      (e) => e.pointerType === "mouse" && pick(i),
+    );
+    el.addEventListener("focus", () => el.matches(":focus-visible") && pick(i));
+    el.addEventListener("click", () => {
+      pick(i);
+      until = Date.now() + 9000;
+    });
+  });
+  crew.addEventListener("pointerenter", () => (held = true));
+  crew.addEventListener("pointerleave", () => (held = false));
+  crew.addEventListener("touchstart", () => (until = Date.now() + 9000), {
+    passive: true,
+  });
+  put(0);
+  if (calm) return;
+  stage.addEventListener("pointermove", (e) => {
+    const b = stage.getBoundingClientRect();
+    stage.style.setProperty(
+      "--rx",
+      ((e.clientX - b.left) / b.width - 0.5) * 22,
+    );
+    stage.style.setProperty(
+      "--ry",
+      (0.5 - (e.clientY - b.top) / b.height) * 14,
+    );
+  });
+  stage.addEventListener("pointerleave", () => {
+    stage.style.setProperty("--rx", 0);
+    stage.style.setProperty("--ry", 0);
+  });
+  new IntersectionObserver(([x]) => (seen = x.isIntersecting), {
+    threshold: 0.35,
+  }).observe(stage);
+  setInterval(() => {
+    if (!seen || held || document.hidden || Date.now() < until) return;
+    if (crew.contains(document.activeElement)) return;
+    put(now + 1);
+    if (crew.scrollWidth > crew.clientWidth + 8) {
+      const el = keys[now].parentNode;
+      crew.scrollTo({
+        left: el.offsetLeft - crew.offsetLeft - 20,
+        behavior: "smooth",
+      });
+    }
+  }, 3200);
+});
 
 /* ---------- questions ---------- */
 const qa = document.querySelector(".qa");
