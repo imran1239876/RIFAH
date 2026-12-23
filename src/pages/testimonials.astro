@@ -1,0 +1,10 @@
+---
+import RifahPage from "@/components/rifah/RifahPage.astro";
+import { stories } from "@/components/rifah/pages/stories.ts";
+import "@/styles/rifah-stories.css";
+---
+
+<RifahPage {...stories()} />
+<script>
+  import "@/scripts/rifah-stories.js";
+</script>
