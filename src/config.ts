@@ -76,19 +76,26 @@ export interface SiteConfig {
 }
 
 export const SITE: SiteConfig = {
-  url: "https://example.com",
-  name: "Zikra Starter Site",
+  url: "https://rifah.org",
+  name: "RIFAH Chamber of Commerce and Industry",
   description:
-    "A fast, secure website built on the Zikra platform — Astro, Cloudflare, and a lead pipeline that never drops a submission.",
-  defaultTitle: "Zikra Starter Site — Fast, secure websites on Cloudflare",
-  defaultAuthor: "Zikra Team",
+    "A platform where business is generated through effective networking. RIFAH provides assistance in resolving all kinds of your business queries.",
+  defaultTitle: "RIFAH Chamber of Commerce and Industry",
+  defaultAuthor: "RIFAH",
   defaultOgImage: "/og-default.png",
   gtmId: "",
   gaMeasurementId: "",
   z360Enabled: false,
   z360InquiriesUrl: "https://api.z360.example/v1/inquiries",
-  telephone: undefined,
-  address: undefined,
+  telephone: "+91-809-778-1851",
+  address: {
+    streetAddress:
+      "Flat No. 4 C & D, 1st Floor, Plot No. 96, 77C, Hamid Building, Hafiz Ali Bahadur Khan Marg, Mominpura, Jacob Circle, Byculla West",
+    addressLocality: "Mumbai",
+    addressRegion: "Maharashtra",
+    postalCode: "400011",
+    addressCountry: "IN",
+  },
 };
 
 /* -------------------------------------------------------------------------
