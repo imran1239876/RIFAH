@@ -1,5 +1,5 @@
-import { getCollection } from "astro:content";
 import { SITE } from "@/config";
+import { articles, summary, url } from "@/components/rifah/pages/blog.ts";
 import { groups } from "@/components/rifah/pages/leadership.ts";
 import { services } from "@/components/rifah/pages/services.ts";
 
@@ -13,10 +13,6 @@ export const prerender = true;
 export async function GET() {
   const abs = (path: string) => new URL(path, SITE.url).href;
 
-  const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
-    (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
-  );
-
   const keyPages = [
     ["Home", "/"],
     ["About us", "/about-us"],
@@ -24,9 +20,11 @@ export async function GET() {
     ["Our Services", "/our-services"],
     ...services.map((s) => [s.title, `/our-services/${s.slug}`] as const),
     ["Our Presence", "/states"],
+    ["Events", "/events"],
+    ["Stories", "/testimonials"],
     ["Membership Plans", "/membership-plans"],
     ["FAQ", "/faqs"],
-    ["Blog", "/blog"],
+    ["Blogs", "/blog"],
     ["Contact", "/contact"],
   ] as const;
 
@@ -41,10 +39,7 @@ export async function GET() {
     "",
     "## Blog posts",
     "",
-    ...posts.map(
-      (post) =>
-        `- [${post.data.title}](${abs(`/blog/${post.id}`)}): ${post.data.description}`,
-    ),
+    ...articles.map((a) => `- [${a.title}](${abs(url(a))}): ${summary(a)}`),
     "",
   ];
 

@@ -105,12 +105,9 @@ src/
     ContactForm.tsx           ← thin preset: <LeadForm formId="contact" />
   layouts/
     BaseLayout.astro          ← wraps every page (SEO, JSON-LD, GTM, Header, Footer)
-    BlogPost.astro            ← article layout + Article JSON-LD
-  content.config.ts           ← "blog" collection schema
-  content/blog/*.mdx          ← blog posts
   pages/
     index.astro  contact.astro
-    blog/index.astro  blog/[...slug].astro  blog/tags/[tag].astro
+    blog/index.astro  blog/[slug].astro
     rss.xml.ts  llms.txt.ts
   actions/index.ts            ← the ONE Astro Action (forms pipeline)
 tests/lead*.test.ts           ← Vitest tests for schema, payloads, ordering, and failures
@@ -250,20 +247,10 @@ Keep islands small; do server work in the Action, not the browser.
 - `button` also exports `buttonVariants` — style a plain `<a>` as a button with **zero JS**
   instead of shipping an island just to make a link look like a button.
 
-### Content collection
+### Blog content
 
-The `blog` collection is defined in `src/content.config.ts`. Frontmatter: `title`,
-`description` (50–170 chars), `pubDate` (date), `updatedDate?` (date), `author` (defaults to
-`SITE.defaultAuthor`), `tags` (`string[]`), `image?` (`astro:assets` `image()`), `imageAlt?`,
-`draft` (default `false`), `canonical?`.
-
-```ts
-import { getCollection, render } from "astro:content";
-const posts = await getCollection("blog");
-// entry.id is the filename slug; const { Content } = await render(entry);
-```
-
-Filter out `draft: true` in production listings.
+This site has no content collection. RIFAH's articles are in
+`src/components/rifah/pages/blog.json`, newest first; see §6.
 
 ### Accessibility
 
@@ -362,10 +349,12 @@ a failure is logged and the pipeline still succeeds. Validate the payload with z
 
 ## 6. Blog
 
-MDX content collection in `src/content/blog/` with a typed schema in `src/content.config.ts`.
-`BlogPost.astro` is the article layout (renders Article JSON-LD); `blog/[...slug].astro`
-renders a post, `blog/index.astro` lists posts, `blog/tags/[tag].astro` lists by tag. RSS is
-served at `/rss.xml` (`@astrojs/rss`) and an LLM-friendly index at `/llms.txt`.
+RIFAH's articles are in `src/components/rifah/pages/blog.json`, newest first, and
+`blog.ts` beside it turns them into the list at `/blog` and one page each at
+`/blog/<slug>`. To add one, put a new entry at the top and its cover in
+`public/rifah/blog/` as `<cover>-1200.webp` (1200×750) and `<cover>-640.webp` (640×400).
+RSS (`/rss.xml`) and `/llms.txt` read the same file. The `zikra-blog-post` skill
+describes the starter's MDX blog and does not apply here.
 
 ---
 
