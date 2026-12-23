@@ -51,7 +51,6 @@ all(".ring").forEach((ring) => {
     goal = 0,
     rest = 0,
     hold = false,
-    over = false,
     shown = -1,
     last = 0,
     live = true,
@@ -79,7 +78,7 @@ all(".ring").forEach((ring) => {
   const step = (t) => {
     const dt = Math.min(50, t - last);
     last = t;
-    if (!hold && !over && (rest += dt) > 2600) {
+    if (!hold && (rest += dt) > 2200) {
       goal++;
       rest = 0;
     }
@@ -91,16 +90,41 @@ all(".ring").forEach((ring) => {
   };
   draw();
   addEventListener("resize", draw);
+  /* bring one photo to the front by the shortest way round */
+  const front = (fig) => {
+    const i = figs.indexOf(fig);
+    if (i < 0) return;
+    let d = (((i - Math.round(goal)) % n) + n) % n;
+    if (d > n / 2) d -= n;
+    if (!d) return;
+    goal = Math.round(goal) + d;
+    rest = 0;
+    if (calm) {
+      pos = goal;
+      draw();
+    }
+  };
   let x0 = 0,
-    g0 = 0;
+    g0 = 0,
+    moved = false,
+    hit = null;
   ring.addEventListener("pointerdown", (e) => {
     hold = true;
+    moved = false;
+    hit = e.target.closest("figure");
     x0 = e.clientX;
     g0 = goal;
     ring.setPointerCapture(e.pointerId);
   });
   ring.addEventListener("pointermove", (e) => {
-    if (!hold) return;
+    if (!hold) {
+      /* hovering a side photo brings it forward, once the last turn is done */
+      if (e.pointerType === "mouse" && Math.abs(goal - pos) < 0.08)
+        front(e.target.closest("figure"));
+      return;
+    }
+    if (Math.abs(e.clientX - x0) > 6) moved = true;
+    if (!moved) return;
     goal = g0 - (e.clientX - x0) / (figs[0].offsetWidth * 0.6);
     if (calm) {
       pos = goal;
@@ -112,6 +136,7 @@ all(".ring").forEach((ring) => {
     hold = false;
     goal = Math.round(goal);
     rest = 0;
+    if (!moved) front(hit);
     if (calm) {
       pos = goal;
       draw();
@@ -119,10 +144,6 @@ all(".ring").forEach((ring) => {
   };
   ring.addEventListener("pointerup", drop);
   ring.addEventListener("pointercancel", drop);
-  ring.addEventListener("pointerenter", (e) => {
-    over = e.pointerType === "mouse";
-  });
-  ring.addEventListener("pointerleave", () => (over = false));
   if (!calm)
     new IntersectionObserver(([x]) => {
       live = x.isIntersecting;
