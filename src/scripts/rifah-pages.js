@@ -51,6 +51,8 @@ all(".ring").forEach((ring) => {
     goal = 0,
     rest = 0,
     hold = false,
+    wish = null,
+    settle = () => {},
     shown = -1,
     last = 0,
     live = true,
@@ -78,6 +80,7 @@ all(".ring").forEach((ring) => {
   const step = (t) => {
     const dt = Math.min(50, t - last);
     last = t;
+    settle();
     if (!hold && (rest += dt) > 2200) {
       goal++;
       rest = 0;
@@ -104,6 +107,12 @@ all(".ring").forEach((ring) => {
       draw();
     }
   };
+  settle = () => {
+    if (!wish || hold || Math.abs(goal - pos) > 0.08) return;
+    const el = document.elementFromPoint(...wish);
+    wish = null;
+    if (el && ring.contains(el)) front(el.closest("figure"));
+  };
   let x0 = 0,
     g0 = 0,
     moved = false,
@@ -118,9 +127,11 @@ all(".ring").forEach((ring) => {
   });
   ring.addEventListener("pointermove", (e) => {
     if (!hold) {
-      /* hovering a side photo brings it forward, once the last turn is done */
-      if (e.pointerType === "mouse" && Math.abs(goal - pos) < 0.08)
-        front(e.target.closest("figure"));
+      /* hovering a side photo brings it forward; mid-turn, it waits its turn */
+      if (e.pointerType === "mouse") {
+        wish = [e.clientX, e.clientY];
+        if (calm) settle();
+      }
       return;
     }
     if (Math.abs(e.clientX - x0) > 6) moved = true;
@@ -457,4 +468,56 @@ if (tabs.length) {
   });
   pick(fromHash() || tabs[0]);
   addEventListener("hashchange", () => fromHash() && pick(fromHash()));
+}
+
+/* ---------- questions ---------- */
+const qa = document.querySelector(".qa");
+if (qa) {
+  const items = all("details", qa),
+    topics = all(".qt button", qa),
+    input = qa.querySelector("input"),
+    none = qa.querySelector(".qn"),
+    wide = matchMedia("(min-width: 1000px)");
+  const show = (match, first) => {
+    const seen = items.filter((x) => !(x.hidden = !match(x)));
+    none.hidden = seen.length > 0;
+    items.forEach((x) => x.hidden && (x.open = false));
+    if (wide.matches && first && seen.length && !seen.some((x) => x.open))
+      seen[0].open = true;
+  };
+  const topic = (id) => {
+    input.value = "";
+    topics.forEach((b) =>
+      b.setAttribute("aria-pressed", b.dataset.pick === id),
+    );
+    show((x) => x.dataset.topic === id, true);
+    qa.querySelector(".ql").scrollTop = 0;
+  };
+  const search = () => {
+    const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+    if (!words.length) return topic("rifah");
+    topics.forEach((b) => b.setAttribute("aria-pressed", false));
+    none.innerHTML =
+      'No question matches. <a href="https://rifah.org/raise-ticket">Connect Rifah</a>';
+    show((x) => {
+      const text = x.textContent.toLowerCase();
+      return words.every((w) => text.includes(w));
+    }, true);
+  };
+  input.addEventListener("input", search);
+  all("[data-pick]").forEach((b) =>
+    b.addEventListener("click", () => topic(b.dataset.pick)),
+  );
+  /* on a wide screen the card is never empty: an open question stays open */
+  items.forEach((x) =>
+    x.querySelector("summary").addEventListener("click", (e) => {
+      if (wide.matches && x.open) e.preventDefault();
+    }),
+  );
+  const start = topics.find((b) => "#" + b.dataset.pick === location.hash);
+  topic(start ? start.dataset.pick : "rifah");
+  wide.addEventListener("change", () => {
+    if (wide.matches && !items.some((x) => x.open))
+      items.find((x) => !x.hidden)?.setAttribute("open", "");
+  });
 }

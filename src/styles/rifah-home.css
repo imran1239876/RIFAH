@@ -1641,7 +1641,7 @@ footer svg {
   color: #fff;
   transform: translateY(-3px);
 }
-@media (max-width: 1180px) {
+@media (max-width: 1259px) {
   #m {
     display: block;
     height: 48px;

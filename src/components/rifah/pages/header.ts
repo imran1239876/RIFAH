@@ -4,11 +4,17 @@ const CARET =
 
 const ABOUT: [string, string][] = [
   ["/about-us", "About us"],
+  ["/membership-plans", "Membership Plans"],
+  ["/faqs", "FAQ"],
+];
+
+/** There is no overview page, so the heading opens the first group. */
+const LEADERSHIP: [string, string][] = [
+  ["/our-leadership/board-of-directors", "Our Leadership"],
   ["/our-leadership/board-of-directors", "Board of Directors"],
   ["/our-leadership/central-advisory-council", "Central Advisory Council"],
   ["/our-leadership/state-presidents", "State Presidents"],
   ["/our-leadership/department-heads", "Head of Departments"],
-  ["/faqs", "FAQ"],
 ];
 
 const SERVICES: [string, string][] = [
@@ -31,5 +37,5 @@ export function header(current = "/"): string {
     const [first, ...rest] = items as [[string, string], ...[string, string][]];
     return `<div class="dd">${link(first[0], first[1] + CARET, on)}<div class="dm"><div>${rest.map(([href, label]) => link(href, label)).join("")}</div></div></div>`;
   };
-  return `<header class="top"><a href="${home ? "#top" : "/"}"><img src="/rifah/logo.png" alt="RIFAH Chamber of Commerce and Industry" width="181" height="60"></a><nav id="n" aria-label="Main">${group(ABOUT)}${link("/states", "Our Presence", path === "/states" ? ' class="on"' : "")}${section("events", "Events")}${section("stories", "Stories")}${group(SERVICES)}${section("blogs", "Blogs")}<a href="https://rifah.org/user/login">Sign In</a></nav><a class="b" href="${home ? "#plans" : "/membership-plans"}">Get Membership</a><button id="m" aria-expanded="false" aria-controls="n">Menu</button></header>`;
+  return `<header class="top"><a href="${home ? "#top" : "/"}"><img src="/rifah/logo.png" alt="RIFAH Chamber of Commerce and Industry" width="181" height="60"></a><nav id="n" aria-label="Main">${group(ABOUT)}${group(LEADERSHIP)}${link("/states", "Our Presence", path === "/states" ? ' class="on"' : "")}${section("events", "Events")}${section("stories", "Stories")}${group(SERVICES)}${section("blogs", "Blogs")}<a href="https://rifah.org/user/login">Sign In</a></nav><a class="b" href="${home ? "#plans" : "/membership-plans"}">Get Membership</a><button id="m" aria-expanded="false" aria-controls="n">Menu</button></header>`;
 }
