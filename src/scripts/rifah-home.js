@@ -1055,13 +1055,19 @@ float on=mix(1.,.62,mp);float big=.6+h2*h2*1.7;vec3 warm=mix(vec3(1.,.62,.22),ve
 float hub=id.z>.5?1.:0.,hid=id.z<-.5?1.:0.;col=mix(col,mix(vec3(.34,.6,1.),vec3(1.,.76,.36),hub),mp);big=mix(big,mix(.8,1.6,hub),mp);on=mix(on,mix(.8,1.1,hub)*(1.-hid),mp);
 if(hub>.5&&(sel>=0.||city>=0.)){bool m=city>=0.?abs(id.y-city)<.5:abs(id.x-sel)<.5;on=mix(on,m?1.15:.22,mp);big*=mix(1.,m?1.5:.7,mp);}
 on*=1.-.8*nm;on*=mix(1.,h2<.55?0.:.75,hr);
-float tw=.8+.2*sin(time*(1.+h*2.)+h2*30.);float fog=clamp(1.15-(3.4-p.z-2.3)*.32,.25,1.);c=vec4(col*tw*on,fog*intro);if(lt>.5){vec3 lc=mix(mix(vec3(.05,.31,.7),vec3(.12,.5,.92),h3),mix(vec3(.77,.09,.11),vec3(.87,.5,.05),h3),h>.62?1.:0.);lc=mix(lc,mix(vec3(.36,.58,.86),vec3(.77,.09,.11),hub),mp);c=vec4(lc,min(1.,tw*on)*fog*intro);}gl_PointSize=clamp(px*big*.0105*2.2/gl_Position.w*3.4/2.2,1.6,22.);}`,
-      `in vec4 c;uniform float lt;out vec4 o;void main(){float d=length(gl_PointCoord-.5)*2.;float g=exp(-d*d*4.5)*.75+smoothstep(.42,.2,d);g*=smoothstep(1.,.75,d);float a=min(1.,g*c.a);o=lt>.5?vec4(c.rgb*a,a):vec4(c.rgb*g*c.a,0.);}`,
+float tw=.8+.2*sin(time*(1.+h*2.)+h2*30.);float fog=clamp(1.15-(3.4-p.z-2.3)*.32,.25,1.);c=vec4(col*tw*on,fog*intro);if(lt>.5){vec3 lc=mix(mix(vec3(.05,.31,.7),vec3(.12,.5,.92),h3),mix(vec3(.77,.09,.11),vec3(.87,.5,.05),h3),h>.62?1.:0.);lc=mix(lc,mix(vec3(.36,.58,.86),vec3(.77,.09,.11),hub),mp);c=vec4(lc,min(1.,tw*on*1.15)*mix(-.05,1.,fog)*intro);}gl_PointSize=clamp(px*big*.0105*2.2/gl_Position.w*3.4/2.2,1.6,22.);}`,
+      `in vec4 c;uniform float lt;out vec4 o;void main(){float d=length(gl_PointCoord-.5)*2.;float g=exp(-d*d*4.5)*.75+smoothstep(.42,.2,d);g*=smoothstep(1.,.75,d);float w=fwidth(d);float a=smoothstep(.6+w,.6-w,d)*c.a;o=lt>.5?vec4(c.rgb*a,a):vec4(c.rgb*g*c.a,0.);}`,
     );
     const fac = pr(
       CAM +
         `layout(location=0)in vec3 p;layout(location=1)in vec4 uvq;layout(location=2)in vec2 sh;out vec4 v;out vec2 s;void main(){v=uvq;s=sh;gl_Position=cam(p);}`,
-      `in vec4 v;in vec2 s;uniform float lt;uniform sampler2D tx;out vec4 o;void main(){vec2 q=abs(v.zw)-vec2(.8,1.)+.16;float d=length(max(q,0.))-.16;float a=smoothstep(.015,-.015,d)*s.y;vec3 c=texture(tx,v.xy).rgb*s.x+mix(vec3(.02,.05,.13),vec3(.9,.95,1.),lt)*(1.-s.x);c=mix(c,mix(vec3(.75,.9,1.)*s.x,vec3(1.),lt),smoothstep(-.045,-.025,d)*.8);o=vec4(c*a,a);}`,
+      `in vec4 v;in vec2 s;uniform float lt;uniform sampler2D tx;out vec4 o;void main(){vec2 q=abs(v.zw)-vec2(.8,1.)+.16;float d=length(max(q,0.))-.16;float a=smoothstep(.015,-.015,d)*s.y;float e=mix(s.x,.68+.32*s.x,lt);vec3 c=texture(tx,v.xy,-.6).rgb*e+mix(vec3(.02,.05,.13),vec3(.74,.85,.98),lt)*(1.-e);c=mix(c,mix(vec3(.75,.9,1.)*s.x,vec3(1.),lt),smoothstep(-.045,-.025,d)*mix(.8,1.,lt));vec2 q2=abs(v.zw+vec2(0.,.05))-vec2(.8,1.)+.16;float h=smoothstep(.16,-.12,length(max(q2,0.))-.16)*.42*lt*s.y*(1.-a);o=vec4(c*a+vec3(.03,.13,.36)*h,a+h);}`,
+    );
+    /* the light globe's glass body */
+    const orb = pr(
+      CAM +
+        `uniform vec3 Oa;uniform float r;out vec2 v;void main(){v=vec2(gl_VertexID&1,gl_VertexID>>1)*2.-1.;v*=1.25;gl_Position=cam(Oa+vec3(v*r,0.));}`,
+      `in vec2 v;uniform float al;out vec4 o;void main(){float d=length(v);float w=fwidth(d);float i=smoothstep(1.+w,1.-w,d);float b=i*(.1+.34*pow(min(d,1.),5.)+.16*clamp(dot(v,vec2(.5,-.7)),0.,1.));b*=1.-.75*smoothstep(.55,0.,length(v-vec2(-.42,.48)));float h=(1.-i)*.3*pow(clamp((1.25-d)*4.,0.,1.),2.);float a=(b+h)*al;o=vec4(vec3(.1,.42,.92)*a,a);}`,
     );
     const lin = pr(
       CAM +
@@ -1251,7 +1257,8 @@ float tw=.8+.2*sin(time*(1.+h*2.)+h2*30.);float fog=clamp(1.15-(3.4-p.z-2.3)*.32
     const size = () => {
       W = cv.clientWidth;
       H = cv.clientHeight;
-      dpr = Math.min(devicePixelRatio || 1, W <= 820 ? 1.25 : 1.6) * q;
+      const sc = devicePixelRatio || 1;
+      dpr = Math.max(Math.min(sc, 2) * q, Math.min(sc, 1.2));
       cv.width = W * dpr;
       cv.height = H * dpr;
       asp = W / H;
@@ -1390,7 +1397,7 @@ float tw=.8+.2*sin(time*(1.+h*2.)+h2*30.);float fog=clamp(1.15-(3.4-p.z-2.3)*.32
       const dt = last ? Math.min(50, now - last) : 16;
       if (last && !calm && now - t0 > 3500) {
         slow = slow * 0.95 + (now - last) * 0.05;
-        if (slow > (mob ? 46 : 30) && q > 0.55) {
+        if (slow > (mob ? 46 : 30) && q > 0.6) {
           q *= 0.8;
           slow = 16;
           size();
@@ -1429,6 +1436,14 @@ float tw=.8+.2*sin(time*(1.+h*2.)+h2*30.);float fog=clamp(1.15-(3.4-p.z-2.3)*.32
       gl.enable(gl.BLEND);
       gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
       const lt = R.dataset.theme == "light" ? 1 : 0;
+      if (lt && a == 0 && t < 0.5) {
+        gl.useProgram(orb.p);
+        gl.uniform1f(orb.u.asp, asp);
+        gl.uniform3fv(orb.u.Oa, ca.o);
+        gl.uniform1f(orb.u.r, ca.s * 1.04);
+        gl.uniform1f(orb.u.al, intro ** 3 * (1 - t * 2));
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      }
       if (a == 0 && t < 0.5) {
         gl.useProgram(lin.p);
         gl.bindVertexArray(LV);
@@ -1439,7 +1454,7 @@ float tw=.8+.2*sin(time*(1.+h*2.)+h2*30.);float fog=clamp(1.15-(3.4-p.z-2.3)*.32
         gl.uniform1f(lin.u.arc, 0);
         gl.uniform1f(lin.u.al, 0.75 * intro ** 4 * (1 - t * 2));
         gl.uniform1f(lin.u.lt, lt);
-        if (lt) gl.uniform3f(lin.u.col, 0.35, 0.58, 0.9);
+        if (lt) gl.uniform3f(lin.u.col, 0.12, 0.38, 0.82);
         else gl.uniform3f(lin.u.col, 0.3, 0.62, 1);
         gl.drawArrays(gl.LINES, 0, LN);
       }
@@ -1491,7 +1506,7 @@ float tw=.8+.2*sin(time*(1.+h*2.)+h2*30.);float fog=clamp(1.15-(3.4-p.z-2.3)*.32
       }
       if (ready && Math.abs(cur - 2) > 0.02) {
         const al = [1, 0, 0, 1],
-          sz = [mob ? 0.125 : 0.122, 0.24, 0.3, mob ? 0.1 * G.ek : 0.14],
+          sz = [mob ? 0.16 : 0.126, 0.24, 0.3, mob ? 0.115 * G.ek : 0.14],
           R3 = (k) =>
             k == 3
               ? rot(0.2, T * 0.12)
@@ -1589,7 +1604,9 @@ float tw=.8+.2*sin(time*(1.+h*2.)+h2*30.);float fog=clamp(1.15-(3.4-p.z-2.3)*.32
         }
         let o = 0;
         for (const [p, s, sh, al2, i] of Q) {
-          const c = WHO[i][0],
+          /* a little wider than the photo, to hold its shadow */
+          const E = 1.2,
+            c = WHO[i][0],
             U = (c % 12) / 12,
             V = ((c / 12) | 0) / 5;
           for (const [X, Y] of [
@@ -1602,13 +1619,13 @@ float tw=.8+.2*sin(time*(1.+h*2.)+h2*30.);float fog=clamp(1.15-(3.4-p.z-2.3)*.32
           ]) {
             FD.set(
               [
-                p[0] + X * s,
-                p[1] + Y * s * 1.25,
+                p[0] + X * s * E,
+                p[1] + Y * s * 1.25 * E,
                 p[2],
-                U + ((X + 1) / 2) * 0.0825 + 0.0004,
-                V + ((1 - Y) / 2) * 0.199 + 0.0005,
-                X * 0.8,
-                Y,
+                U + ((X * E + 1) / 2) * 0.0825 + 0.0004,
+                V + ((1 - Y * E) / 2) * 0.199 + 0.0005,
+                X * 0.8 * E,
+                Y * E,
                 sh,
                 al2,
               ],
