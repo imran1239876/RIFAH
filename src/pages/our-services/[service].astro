@@ -1,0 +1,10 @@
+---
+import RifahPage from "@/components/rifah/RifahPage.astro";
+import { service, services } from "@/components/rifah/pages/services.ts";
+
+export function getStaticPaths() {
+  return services.map((s) => ({ params: { service: s.slug } }));
+}
+---
+
+<RifahPage {...service(Astro.params.service)} />

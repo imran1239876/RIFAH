@@ -1,6 +1,7 @@
 /* eslint-disable */
 // @ts-nocheck
 /* RIFAH homepage: 3D scene, state finder, events, stories and menu. */
+import { INDIA } from "./rifah-india.js";
 window.IMG = {
   award: "/rifah/award.webp",
   b0: "/rifah/b0.webp",
@@ -869,26 +870,7 @@ window.IMG = {
     )
     .join(" ");
   /* India as a dot grid. The outline is approximate and drawn for this design. */
-  const IN = [
-      68.2, 23.7, 68.8, 24.3, 70, 24.2, 71, 24.4, 71.1, 24.8, 70.3, 25.6, 70.1,
-      26.5, 69.5, 27, 70.4, 28, 71.9, 27.9, 72.9, 29, 73.4, 29.9, 73.9, 30.2,
-      74.6, 31.1, 74.6, 31.9, 75.3, 32.3, 74.4, 32.8, 73.7, 33.2, 73.5, 34.3,
-      73.2, 35.4, 72.5, 36.3, 73.2, 36.8, 74.6, 37, 76, 36.7, 77.8, 35.6, 79.4,
-      35.8, 80.2, 35.4, 79.8, 34.6, 79.1, 33.8, 78.8, 33.4, 79.2, 32.6, 78.5,
-      31.9, 78.9, 31.2, 81, 30.2, 80.4, 29.6, 80.1, 28.9, 81.2, 28.4, 82.7,
-      27.6, 83.8, 27.4, 85.8, 26.6, 88, 26.4, 88.1, 27.8, 88.7, 28.1, 88.9,
-      27.2, 89.8, 26.7, 92.1, 26.9, 91.7, 27.7, 92.6, 27.9, 94.1, 28.9, 96,
-      29.4, 97.3, 28.3, 96.9, 27.2, 95.2, 26.6, 94.6, 25.2, 94.6, 24.6, 94.1,
-      23.9, 93.4, 24, 93.3, 23, 93, 22, 92.6, 22, 92.3, 23, 91.6, 23, 91.2,
-      23.7, 91.6, 24.1, 92.3, 24.6, 92.4, 25, 91, 25.2, 89.8, 25.3, 89.8, 26,
-      88.6, 26.2, 88.1, 25.8, 88.9, 25.2, 88.1, 24.6, 88.7, 24.1, 88.6, 23.3,
-      89, 22.6, 89, 21.7, 87.8, 21.6, 87, 21.3, 87, 20.7, 86.4, 20, 85.2, 19.6,
-      84.1, 18.3, 82.4, 17, 82.2, 16.5, 80.9, 15.8, 80.1, 15.4, 80.1, 14.5,
-      80.3, 13.3, 79.8, 11.4, 79.85, 10.3, 79, 9.4, 78.1, 8.4, 77.5, 8.05, 76.9,
-      8.5, 76.3, 9.8, 75.8, 11.2, 75, 12.3, 74.6, 13.8, 73.6, 15.8, 73.2, 17.2,
-      72.8, 19, 72.7, 21.2, 72.5, 22.2, 72.2, 21.2, 71, 20.75, 69, 22.3, 70.2,
-      22.9, 68.4, 23.4,
-    ],
+  const IN = INDIA,
     LAND = [];
   for (let r = 0, v = 8; v < 37.2; v += 0.46, r++)
     for (let u = 68 + (r % 2) * 0.25; u < 98; u += 0.5) {
@@ -2125,24 +2107,7 @@ float tw=.8+.2*sin(time*(1.+h*2.)+h2*30.);float fog=clamp(1.15-(3.4-p.z-2.3)*.32
     $("cards").classList.add("an");
     near($("cards"), () => $("cards").classList.add("in"), "-22% 0px");
   }
-  /* ---------- menu ---------- */
-  const men = (o) => {
-    $("n").classList.toggle("open", o);
-    $("m").setAttribute("aria-expanded", o);
-    $("m").textContent = o ? "Close" : "Menu";
-  };
-  $("m").onclick = () => men(!$("n").classList.contains("open"));
-  $("n").onclick = () => men(false);
-  const ts = () =>
-    document.querySelector(".top").classList.toggle("s", scrollY > 60);
-  addEventListener("scroll", ts, { passive: true });
-  ts();
-  addEventListener("keydown", (e) => {
-    if (e.key == "Escape" && $("n").classList.contains("open")) {
-      men(false);
-      $("m").focus();
-    }
-  });
+  /* ---------- menu: mark the section on screen ---------- */
   const na = [...document.querySelectorAll('.top nav a[href^="#"]')],
     ob = new IntersectionObserver(
       (x) =>

@@ -1,60 +1,17 @@
 ---
 /**
- * RIFAH homepage (design version 3).
- *
- * It does not use BaseLayout: the design has its own header, footer and
- * styles, and Tailwind's reset in globals.css would change them. SEO, schema,
- * GTM and click tracking are the same shared parts BaseLayout uses.
- *
- * The markup, styles and script live in components/rifah/home.html,
- * styles/rifah-home.css and scripts/rifah-home.js; images are in public/rifah.
+ * RIFAH homepage (design version 3). The markup, styles and script live in
+ * components/rifah/home.html, styles/rifah-home.css and scripts/rifah-home.js;
+ * images are in public/rifah. The header and footer come from RifahLayout.
  */
-import "@/styles/rifah-home.css";
-import Seo from "@/components/Seo.astro";
-import GoogleTagManager from "@/components/GoogleTagManager.astro";
-import ClickTracking from "@/components/ClickTracking.astro";
-import { Schema } from "astro-seo-schema";
-import type { WithContext, Organization } from "schema-dts";
-import { SITE } from "@/config";
+import RifahLayout from "@/layouts/RifahLayout.astro";
 import home from "@/components/rifah/home.html?raw";
-
-const organization: WithContext<Organization> = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "@id": new URL("#business", SITE.url).href,
-  name: SITE.name,
-  url: SITE.url,
-  description: SITE.description,
-  telephone: SITE.telephone,
-};
-if (SITE.address) {
-  organization.address = { "@type": "PostalAddress", ...SITE.address };
-}
 ---
 
-<!doctype html>
-<html lang="en-IN">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/webp" href="/rifah/icon.webp" />
-    {SITE.gtmId && <GoogleTagManager id={SITE.gtmId} />}
-    {/* Preview: remove noindex when RIFAH approves the site for launch. */}
-    <Seo noindex />
-    <Schema item={organization} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap"
-    />
-    <link rel="preload" as="image" href="/rifah/faces.webp" />
-  </head>
-  <body>
-    <Fragment set:html={home} />
-    <script>
-      import "@/scripts/rifah-home.js";
-    </script>
-    <ClickTracking />
-  </body>
-</html>
+<RifahLayout>
+  <link slot="head" rel="preload" as="image" href="/rifah/faces.webp" />
+  <Fragment set:html={home} />
+  <script>
+    import "@/scripts/rifah-home.js";
+  </script>
+</RifahLayout>

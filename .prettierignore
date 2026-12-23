@@ -12,3 +12,4 @@ worker-configuration.d.ts
 
 # Reformatting would add spaces between inline elements and change the design.
 src/components/rifah/home.html
+src/components/rifah/footer.html

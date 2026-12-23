@@ -1,0 +1,887 @@
+{
+  "about": {
+    "who": "Rifah Chamber of Commerce is a vibrant business network uniting entrepreneurs, professionals, and enterprises. We foster ethical business practices, economic empowerment, and inclusive growth.",
+    "company": [
+      "Established with a vision to promote responsible entrepreneurship, Rifah Chamber of Commerce is a not-for-profit organization dedicated to empowering businesses through ethical leadership, collaboration, and inclusive growth. We provide a trusted platform for entrepreneurs and professionals to thrive through mentorship, networking, and knowledge-sharing.",
+      "Our core services include business consulting, start-up support, international trade, and financial advisory."
+    ],
+    "team": "At Rifah Chamber of Commerce, our leadership team brings together a diverse group of professionals and changemakers driven by purpose and passion. From experienced business leaders to social impact strategists, each team member plays a key role in shaping our vision and extending our impact across sectors and regions.",
+    "help": "Let us connect you with the right resources, guidance, or expertise to move your business forward.",
+    "meet": "Meet the people who lead with purpose and turn ideas into impact at Rifah Chamber of Commerce.",
+    "people": [
+      {
+        "img": "01",
+        "name": "S AMEENUL HASAN",
+        "role": "CHAIRMAN"
+      },
+      {
+        "img": "00",
+        "name": "TAUFIQ ASLAM KHAN",
+        "role": "DIRECTOR"
+      },
+      {
+        "img": "02",
+        "name": "MIRZA AFZAL BAIG",
+        "role": "GENERAL SECRETARY"
+      }
+    ],
+    "cards": [
+      {
+        "t": "Documentation",
+        "d": "Ensure smooth operations and compliance with our comprehensive documentation support. From registrations to regulatory filings, we help you stay organized and audit-ready."
+      },
+      {
+        "t": "Knowledge Base",
+        "d": "Access a rich repository of insights, guides, and industry updates tailored for entrepreneurs and professionals. Our Knowledge Base is your go-to resource for informed decision-making and continuous learning."
+      },
+      {
+        "t": "Community Forum",
+        "d": "Join our Community Forum to connect, collaborate, and grow with like-minded entrepreneurs and professionals. Share experiences, ask questions, and build meaningful business relationships in a supportive environment."
+      }
+    ]
+  },
+  "leadership": [
+    {
+      "slug": "board-of-directors",
+      "title": "Board of Directors",
+      "heading": "Meet our Board of Directors",
+      "text": [
+        "Meet the Board of Directors of Rifah Chamber of Commerce and Industry.",
+        "Our Directors bring diverse business experience and strategic leadership to support the organization's vision and growth."
+      ],
+      "people": [
+        {
+          "img": "00",
+          "name": "TAUFIQ ASLAM KHAN",
+          "role": "DIRECTOR"
+        },
+        {
+          "img": "01",
+          "name": "S AMEENUL HASAN",
+          "role": "DIRECTOR"
+        },
+        {
+          "img": "02",
+          "name": "MIRZA AFZAL BAIG",
+          "role": "DIRECTOR"
+        },
+        {
+          "img": "03",
+          "name": "DR. MOHAMMAD ASLAM ALIG",
+          "role": "DIRECTOR"
+        },
+        {
+          "img": "04",
+          "name": "MOHAMMAD YUSUF ALI KHAN",
+          "role": "DIRECTOR"
+        },
+        {
+          "img": "05",
+          "name": "ANIS MOHAMMED",
+          "role": "DIRECTOR"
+        }
+      ]
+    },
+    {
+      "slug": "central-advisory-council",
+      "title": "Central Advisory Council",
+      "heading": "Meet our amazing team",
+      "text": [
+        "Meet the people who lead with purpose and turn ideas into impact at Rifah Chamber of Commerce."
+      ],
+      "people": [
+        {
+          "img": "06",
+          "name": "MIRZA AFZAL BAIG",
+          "role": "GENERAL SECRETARY"
+        },
+        {
+          "img": "07",
+          "name": "S AMEENUL HASAN",
+          "role": "CHAIRMAN"
+        },
+        {
+          "img": "08",
+          "name": "TAUFIQ ASLAM KHAN",
+          "role": "DIRECTOR"
+        },
+        {
+          "img": "09",
+          "name": "SYED MUMTAZ",
+          "role": ""
+        },
+        {
+          "img": "10",
+          "name": "SAIT MULLA YOUNUS",
+          "role": ""
+        },
+        {
+          "img": "11",
+          "name": "DR. MOHD ASLAM",
+          "role": ""
+        },
+        {
+          "img": "12",
+          "name": "IRFAN HANEEF",
+          "role": ""
+        },
+        {
+          "img": "13",
+          "name": "SUHAIL SACHORA",
+          "role": ""
+        },
+        {
+          "img": "14",
+          "name": "NAIMUDDIN RABBANI",
+          "role": ""
+        },
+        {
+          "img": "15",
+          "name": "CA SAIYUM KHAN",
+          "role": ""
+        },
+        {
+          "img": "16",
+          "name": "ANIS MOHAMMED",
+          "role": ""
+        },
+        {
+          "img": "17",
+          "name": "ABDUL SHAKOOR",
+          "role": ""
+        },
+        {
+          "img": "18",
+          "name": "RAFEEQ AHMED",
+          "role": ""
+        },
+        {
+          "img": "19",
+          "name": "AHMAD AZIZ KHAN",
+          "role": ""
+        },
+        {
+          "img": "20",
+          "name": "MOHD YOUSUF ALI KHAN",
+          "role": ""
+        }
+      ]
+    },
+    {
+      "slug": "state-presidents",
+      "title": "State Presidents",
+      "heading": "",
+      "text": [],
+      "people": [
+        {
+          "img": "29",
+          "name": "Syed Mumtaz",
+          "role": "Karnataka"
+        },
+        {
+          "img": "30",
+          "name": "Sahil Sharif Shaikh",
+          "role": "Maharashtra"
+        },
+        {
+          "img": "31",
+          "name": "Mohd Yousuf Ali Khan",
+          "role": "Telangana"
+        },
+        {
+          "img": "32",
+          "name": "Younus Sait",
+          "role": "Tamil Nadu"
+        },
+        {
+          "img": "33",
+          "name": "Saiyum Khan",
+          "role": "Gujarat"
+        },
+        {
+          "img": "34",
+          "name": "Sultan Salahuddin",
+          "role": "Delhi"
+        },
+        {
+          "img": "35",
+          "name": "Mohammed Kalim",
+          "role": "West Bengal"
+        },
+        {
+          "img": "36",
+          "name": "Md. Beneyaz Alam",
+          "role": "Chhattisgarh"
+        },
+        {
+          "img": "37",
+          "name": "Naimuddin Rabbani",
+          "role": "Rajasthan"
+        },
+        {
+          "img": "38",
+          "name": "Mujahid Usslam",
+          "role": "UP East"
+        },
+        {
+          "img": "39",
+          "name": "Suheb Naik",
+          "role": "Goa"
+        },
+        {
+          "img": "40",
+          "name": "Parwez Alam",
+          "role": "UP West"
+        },
+        {
+          "img": "41",
+          "name": "Riyaz Khan",
+          "role": "MP"
+        },
+        {
+          "img": "42",
+          "name": "Abdul Shakoor",
+          "role": "Punjab"
+        },
+        {
+          "img": "43",
+          "name": "HASAN SHAHID",
+          "role": "Bihar"
+        },
+        {
+          "img": "44",
+          "name": "Mohammad Salman",
+          "role": "Uttarakhand"
+        }
+      ]
+    },
+    {
+      "slug": "department-heads",
+      "title": "Head of Departments",
+      "heading": "Meet our amazing team",
+      "text": [
+        "Meet the people who lead with purpose and turn ideas into impact at Rifah Chamber of Commerce."
+      ],
+      "people": [
+        {
+          "img": "21",
+          "name": "SYED MUMTAZ",
+          "role": "ENTREPRENEURSHIP & BUSINESS GUIDANCE"
+        },
+        {
+          "img": "22",
+          "name": "RAFEEQ AHMED",
+          "role": "INDUSTRIAL CLUSTERS & FPOS"
+        },
+        {
+          "img": "23",
+          "name": "MOHD YOUSUF ALI KHAN",
+          "role": "BUSINESS EVENTS & NETWORKING"
+        },
+        {
+          "img": "24",
+          "name": "SAIT MULLA YOUNUS",
+          "role": "DIGITAL & SOCIAL MEDIA"
+        },
+        {
+          "img": "25",
+          "name": "ANIS MOHAMMED",
+          "role": "INTERNATIONAL BUSINESS"
+        },
+        {
+          "img": "26",
+          "name": "IRFAN HANEEF",
+          "role": "RELATION WITH CONSULATES HEAD"
+        },
+        {
+          "img": "27",
+          "name": "CA SAIYUM KHAN",
+          "role": "TAXATION AND STATUTORY COMPLIANCES"
+        },
+        {
+          "img": "28",
+          "name": "SUHAIL SACHORA",
+          "role": "CONTENT CREATION"
+        }
+      ]
+    }
+  ],
+  "services": {
+    "intro": "At RCCI, we are dedicated to empowering businesses with the right guidance and resources to thrive. Leveraging industry expertise and data-driven strategies, we deliver customized solutions that optimize business performance, mitigate risks, and drive long-term scalability in a dynamic market landscape.",
+    "cards": [
+      {
+        "t": "Business Consulting",
+        "d": "Benefit from our experienced team and extensive network to unlock your business’s full potential."
+      },
+      {
+        "t": "Start-Up & Scale Up",
+        "d": "Gain critical insights with our comprehensive market studies, ensuring you make informed, strategic decisions"
+      },
+      {
+        "t": "International Business",
+        "d": "Expand your reach with our support in building international relationships and exploring new markets."
+      },
+      {
+        "t": "Finance & Taxation",
+        "d": "Navigate complex compliance and financial landscapes with our tailored advisory services."
+      }
+    ],
+    "pages": [
+      {
+        "slug": "business-consulting",
+        "title": "Business Consulting",
+        "img": "present",
+        "shape": "bulb",
+        "intro": "We provide expert business consulting to new entrepreneurs and startups, guiding them toward sustainable success through strategic planning and informed decision-making.",
+        "body": [
+          "At Rifah Chamber of Commerce and Industry, we empower businesses with cutting-edge consulting solutions, offering expertise in strategic planning, market intelligence, financial risk management, and regulatory compliance to ensure seamless scalability and long-term sustainability.",
+          "Our approach includes",
+          [
+            "Data-driven business modeling for structured growth",
+            "In-depth market and competitive analysis to optimize positioning",
+            "Proactive financial structuring to enhance fiscal resilience."
+          ],
+          "We also provide regulatory and compliance advisory, ensuring businesses adhere to legal frameworks effortlessly. By streamlining operations and developing expansion strategies, we drive efficiency and scalability while fostering industry collaborations that unlock new opportunities.",
+          "Leverage our expertise to drive innovation, optimize operations, and achieve sustainable growth."
+        ],
+        "cta": ["Connect with us today", "to propel your business forward!"]
+      },
+      {
+        "slug": "startup-scaleup",
+        "title": "Start-Up & Scale-Up",
+        "img": "award",
+        "shape": "rise",
+        "intro": "Our Start-up and Scale-up service helps aspiring entrepreneurs turn ideas into reality, providing step-by-step guidance from inception to expansion for sustainable growth.",
+        "body": [
+          "At Rifah Chambers of Commerce, we specialize in transforming innovative concepts into thriving businesses through structured planning, market positioning, and operational scalability.",
+          "We offer tailored strategies to navigate early-stage challenges, optimize business models, and implement agile frameworks for sustainable scaling. Our expertise includes market validation, funding strategies, operational efficiency, and digital transformation to enhance growth potential. By leveraging data-driven insights and industry best practices, we empower startups to build resilient foundations and achieve long-term success."
+        ],
+        "cta": [
+          "Partner with us to accelerate your entrepreneurial journey!",
+          ""
+        ]
+      },
+      {
+        "slug": "international-business",
+        "title": "International Business",
+        "img": "turkey",
+        "shape": "globe",
+        "intro": "Our International Business team guides entrepreneurs in exploring export opportunities, providing expert insights and strategic support to expand their reach in global markets.",
+        "body": [
+          "At Rifah Chambers of Commerce, we equip businesses with the knowledge and resources needed to navigate international trade complexities, regulatory compliance, and cross-border market entry.",
+          "From identifying lucrative global opportunities to developing export strategies and optimizing supply chain logistics, we provide end-to-end support for seamless international expansion. Our expertise spans trade policies, cultural adaptability, and risk mitigation, ensuring businesses establish a strong global presence while maximizing profitability and sustainability."
+        ],
+        "cta": [
+          "Expand your business beyond borders with our expert guidance!",
+          ""
+        ]
+      },
+      {
+        "slug": "finance-taxation",
+        "title": "Finance & Taxation",
+        "img": "stock",
+        "shape": "coin",
+        "intro": "Our Finance & Taxation service offers expert guidance on financial management, tax compliance, and strategic planning, ensuring smooth and successful business operations.",
+        "body": [
+          "At Rifah Chambers of Commerce, we empower businesses with strategic financial insights, helping them navigate complex tax structures and optimize cash flow.",
+          "We provide end-to-end support in tax planning, regulatory compliance, financial risk assessment, and investment strategies. Whether it's minimizing liabilities, ensuring statutory adherence, or enhancing financial efficiency, our tailored solutions enable businesses to maintain fiscal health and drive long-term growth."
+        ],
+        "cta": [
+          "Secure your financial future with our expert-driven solutions!",
+          ""
+        ]
+      }
+    ]
+  },
+  "presence": {
+    "intro": "Rifah Chamber of Commerce & Industry is proud to have a strong and growing presence across multiple states, fostering economic growth, entrepreneurship, and collaboration. With a commitment to empowering businesses and communities, we strive to create opportunities, strengthen networks, and drive sustainable development. Explore our reach and see how Rifah is making a difference across the nation.",
+    "states": [
+      {
+        "slug": "karnataka",
+        "name": "Karnataka",
+        "phone": ["9980341410"],
+        "email": "karnataka@rifah.org",
+        "address": "Karnataka",
+        "chapters": [
+          "Arehalli",
+          "Bagalkot",
+          "Ballari",
+          "Bantwal",
+          "baswakalyan",
+          "Belgaum",
+          "Belgavi",
+          "Bellari",
+          "Bengaluru",
+          "Bidar",
+          "Bijapur",
+          "Chikamagalore",
+          "Chitradurga",
+          "Dakshina Kannada",
+          "Davanagere",
+          "Dharwad",
+          "Gadag",
+          "Gangavathi",
+          "Gulbarga",
+          "Harihar",
+          "Hassan",
+          "Haveri",
+          "Hosapete",
+          "Hubli",
+          "Humnabad",
+          "Ilkal",
+          "Kalaburgi",
+          "Kodagu",
+          "Kolar",
+          "Koppal",
+          "Mandya",
+          "Mandya",
+          "Mangalore",
+          "Mysore",
+          "Nanganallur",
+          "Raichur",
+          "Ramanagara",
+          "Sakleshpura",
+          "Shivamogga",
+          "Tumkur",
+          "Udupi",
+          "Vijayapura",
+          "Virajpet",
+          "Yadgir"
+        ]
+      },
+      {
+        "slug": "maharashtra",
+        "name": "Maharashtra",
+        "phone": ["+91 9594776633"],
+        "email": "maha@rifah.org",
+        "address": "Flat No. 4 C & D, 1st Floor, Plot No. 96, 77C, Hamid Building, Hafiz Ali Bahadur Khan Marg, Mominpura, Jacob Circle, Byculla West, Mumbai – 400011 Maharashtra",
+        "chapters": [
+          "Achalpur City",
+          "Ahmednagar",
+          "Akola",
+          "AMRAVATI",
+          "Andheri West",
+          "Aurangabad",
+          "Ballarpur",
+          "Beed",
+          "Bhadgaon",
+          "Bhiwandi",
+          "Buldana",
+          "Chandrapur",
+          "Dhule",
+          "Gadchiroli",
+          "Hingoli",
+          "Jalgaon",
+          "Jalna",
+          "Kalyan",
+          "Kannad",
+          "Karad",
+          "Khamgaon",
+          "Kolhapur",
+          "Kondhwa",
+          "Latur",
+          "Majalgaon",
+          "Mumbai",
+          "Mumbra",
+          "Nagpur",
+          "Nalasopara",
+          "Nanded",
+          "Nandura",
+          "Nashik",
+          "Navi Mumbai",
+          "Osmanabad",
+          "PACHORA",
+          "PARBHANI",
+          "Parli",
+          "Pathardi",
+          "PCMC",
+          "Pune",
+          "Raigarh",
+          "Sangli",
+          "Satara",
+          "Solapur",
+          "Thane City",
+          "Udgir",
+          "Vasai",
+          "Vashim",
+          "Yavatmal"
+        ]
+      },
+      {
+        "slug": "telangana",
+        "name": "Telangana",
+        "phone": ["8801538399"],
+        "email": "office@rifah.org",
+        "address": "Flat No. 01, GF2-5-29/E, Meraj Residency, Pillar# 195, Adjacent To D-Mart, Rajendarnagar, Upparpally, Hyderabad:-500048 Telangana",
+        "chapters": [
+          "Hyderabad",
+          "Karimnagar",
+          "Mahbubnagar",
+          "Malakpet Old",
+          "Malkajgiri",
+          "Mancherial",
+          "Nirmal",
+          "Nizamabad",
+          "Rajendra Nagar",
+          "Rangareddy",
+          "SANGAREDDY",
+          "Shamshabad",
+          "Tandur",
+          "Warangal"
+        ]
+      },
+      {
+        "slug": "tamil-nadu",
+        "name": "Tamil Nadu",
+        "phone": ["9444643346"],
+        "email": "office@rifah.org",
+        "address": "Flat No. 4 C & D, 1st Floor, Plot No. 96, 77C, Hamid Building, Hafiz Ali Bahadur Khan",
+        "chapters": [
+          "Adambakkam",
+          "CHENNAI",
+          "Coimbatore",
+          "Dindigul",
+          "Erode",
+          "Kadayanallur",
+          "Kallakurichi",
+          "Krishnagiri",
+          "Kumbakonam",
+          "Madurai",
+          "Mela Valuthoor",
+          "Nagercoil",
+          "Periapet",
+          "Pudukkottai",
+          "Ranipet",
+          "Thanjavur",
+          "Theni",
+          "Thiruppatoor",
+          "Tiruchirappalli",
+          "Tirunelveli",
+          "Tiruppur",
+          "Trichy",
+          "Triplicane",
+          "VANIYAMBADI",
+          "Vellore",
+          "Virudhunagar"
+        ]
+      },
+      {
+        "slug": "gujarat",
+        "name": "Gujarat",
+        "phone": ["9974158898"],
+        "email": "gujarat@rifah.org",
+        "address": "Gujarat",
+        "chapters": [
+          "Ahmedabad",
+          "Anand",
+          "Bharuch",
+          "Bhavnagar",
+          "Bodeli",
+          "Dholka",
+          "Dholka",
+          "Gadu",
+          "Godhra",
+          "Himatnagar",
+          "Junagadh",
+          "Kuha",
+          "Kutch",
+          "Mahisagar",
+          "Mehsana",
+          "Modasa",
+          "Rajkot",
+          "Riverfront",
+          "Roorkee",
+          "Sabarkantha",
+          "Surat",
+          "Vadodara",
+          "Vapi"
+        ]
+      },
+      {
+        "slug": "delhi",
+        "name": "Delhi",
+        "phone": ["9810943289"],
+        "email": "rifah.delhi@gmail.com",
+        "address": "Delhi",
+        "chapters": [
+          "Central Delhi",
+          "DARYAGANJ",
+          "Delhi",
+          "East Delhi",
+          "Ghaziabad",
+          "GHONDA",
+          "JAITPUR",
+          "New Delhi",
+          "NEW SEEMA PURI",
+          "North Delhi",
+          "North East Delhi",
+          "North West Delhi",
+          "RAJOURI GARDEN",
+          "Shahdara",
+          "South Delhi",
+          "South East Delhi",
+          "South West Delhi",
+          "VIKAS NAGAR",
+          "West Delhi"
+        ]
+      },
+      {
+        "slug": "west-bengal",
+        "name": "West Bengal",
+        "phone": ["7999406884"],
+        "email": "office@rifah.org",
+        "address": "West bengal",
+        "chapters": [
+          "24 Parghana North",
+          "24 Parghana South",
+          "Howrah",
+          "Joka",
+          "Kolkata",
+          "Malda",
+          "Murshidabad",
+          "Uluberia"
+        ]
+      },
+      {
+        "slug": "chhattisgarh",
+        "name": "Chhattisgarh",
+        "phone": ["8823873632"],
+        "email": "info@rifah.org",
+        "address": "Chhattisgarh",
+        "chapters": ["Raipur"]
+      },
+      {
+        "slug": "rajasthan",
+        "name": "Rajasthan",
+        "phone": ["9314503751", "0141-02360097"],
+        "email": "rajasthan@rifah.org",
+        "address": "Near Nana Ji ki Haweli M.D. Road Adarsh Nagar Jaipur Rajasthan",
+        "chapters": [
+          "Ajmer",
+          "Baran",
+          "Jaipur",
+          "JHUNJHUNU",
+          "Jodhpur",
+          "KOTA",
+          "MANGROL",
+          "Pali",
+          "Sawai Madhopur",
+          "Sikar"
+        ]
+      },
+      {
+        "slug": "up-east",
+        "name": "UP East",
+        "phone": ["9839967837"],
+        "email": "rifah.upe@gmail.com",
+        "address": "UP East",
+        "chapters": [
+          "Allahabad",
+          "Barabanki",
+          "Gonda",
+          "Jaunpur",
+          "Kanpur",
+          "Lucknow",
+          "Mirzapur",
+          "Noida",
+          "Sultanpur",
+          "Varanasi"
+        ]
+      },
+      {
+        "slug": "goa",
+        "name": "Goa",
+        "phone": ["9665844049"],
+        "email": "office@rifah.org",
+        "address": "Goa",
+        "chapters": [
+          "Bardez",
+          "Cuncolim",
+          "Curtorim",
+          "Mapusa",
+          "Margao",
+          "Panjim",
+          "South Goa",
+          "Vasco"
+        ]
+      },
+      {
+        "slug": "up-west",
+        "name": "UP West",
+        "phone": ["9997546875"],
+        "email": "office@rifah.org",
+        "address": "UP West",
+        "chapters": [
+          "Aligarh",
+          "Bareilly",
+          "Etawah",
+          "Farrukhabad",
+          "Firozabad",
+          "Kurawali",
+          "Meerut",
+          "Moradabad",
+          "Nagina",
+          "Noida",
+          "Rampur",
+          "Sambhal"
+        ]
+      },
+      {
+        "slug": "mp",
+        "name": "MP",
+        "phone": ["98935 54600"],
+        "email": "rifah.mp@gmail.com",
+        "address": "Madhya Pradesh",
+        "chapters": [
+          "Bhopal",
+          "Gwalior",
+          "Harda",
+          "Indore",
+          "Jabalpur",
+          "Ratlam",
+          "Satna",
+          "Ujjain"
+        ]
+      },
+      {
+        "slug": "punjab",
+        "name": "Punjab",
+        "phone": ["9815358914"],
+        "email": "punjab@rifah.org",
+        "address": "Punjab",
+        "chapters": ["Amritsar", "Ludhiana", "Malerkotla"]
+      },
+      {
+        "slug": "bihar",
+        "name": "Bihar",
+        "phone": ["7903838622"],
+        "email": "info@rifah.org",
+        "address": "Bihar",
+        "chapters": [
+          "Bhagalpur",
+          "Kishanganj",
+          "Madhubani",
+          "Muzaffarpur",
+          "Patna",
+          "Saharsa",
+          "Samastipur"
+        ]
+      },
+      {
+        "slug": "uttarakhand",
+        "name": "Uttarakhand",
+        "phone": ["81928 07777"],
+        "email": "office@rifah.org",
+        "address": "Haldwani, Uttarakhand",
+        "chapters": ["Haldwani"]
+      }
+    ]
+  },
+  "membership": {
+    "title": "Choose the Perfect Plan to Launch Your Business",
+    "text": [
+      "Ready to turn your idea into a reality? Select from our flexible membership plans tailored to fit businesses of all sizes and stages. Each package comes with exclusive features and tools designed to help you grow, manage, and scale your business seamlessly.",
+      "Take your pick and start building your business with confidence — your journey begins here."
+    ],
+    "plans": [
+      {
+        "name": "Silver",
+        "price": "3,000",
+        "time": "for 1 year(s)",
+        "gst": "+18% GST*",
+        "join": "218"
+      },
+      {
+        "name": "Gold",
+        "price": "5,000",
+        "time": "for 2 year(s)",
+        "gst": "+18% GST*",
+        "join": "219"
+      },
+      {
+        "name": "Platinum",
+        "price": "25,000",
+        "time": "for 10 year(s)",
+        "gst": "+18% GST*",
+        "join": "220"
+      },
+      {
+        "name": "Diamond",
+        "price": "50,000",
+        "time": "for 25 year(s)",
+        "gst": "+18% GST*",
+        "join": "221"
+      }
+    ]
+  },
+  "faqs": [
+    {
+      "q": "What is the Rifah Chamber of Commerce and Industry?",
+      "a": "The Rifah Chamber of Commerce and Industry is a non-profit organization that represents the interests of businesses in the Rifah region. It provides various services to its members, including networking opportunities, business advice, and advocacy."
+    },
+    {
+      "q": "How can I become a member of the Rifah Chamber of Commerce and Industry?",
+      "a": "To become a member of the Rifah Chamber of Commerce and Industry, you need to fill out a membership application form and pay the membership fee. The application form is available on the Chamber's website."
+    },
+    {
+      "q": "What are the benefits of being a member of the Rifah Chamber of Commerce and Industry?",
+      "a": "The benefits of being a member of the Rifah Chamber of Commerce and Industry include access to networking events, business advice, and support, advocacy on behalf of businesses, and discounts on various products and services."
+    },
+    {
+      "q": "What types of businesses are members of the Rifah Chamber of Commerce and Industry?",
+      "a": "The Rifah Chamber of Commerce and Industry has a diverse membership base, which includes small, medium, and large businesses from various sectors, such as manufacturing, retail, and services."
+    },
+    {
+      "q": "How can I contact the Rifah Chamber of Commerce and Industry?",
+      "a": "You can contact the Rifah Chamber of Commerce and Industry by phone, email, or through their website. The contact details are available on the Chamber's website."
+    },
+    {
+      "q": "Does the Rifah Chamber of Commerce and Industry provide any training programs or workshops?",
+      "a": "Yes, the Rifah Chamber of Commerce and Industry provides various training programs and workshops on topics such as business management, marketing, and financial management. These programs are available to members and non-members."
+    },
+    {
+      "q": "How does the Rifah Chamber of Commerce and Industry advocate on behalf of businesses?",
+      "a": "The Rifah Chamber of Commerce and Industry advocates on behalf of businesses by engaging with government officials, policymakers, and other stakeholders to promote pro-business policies and regulations. The Chamber also provides a platform for businesses to voice their concerns and issues."
+    },
+    {
+      "q": "Can non-business individuals join the Rifah Chamber of Commerce and Industry?",
+      "a": "Yes, non-business individuals can join the Rifah Chamber of Commerce and Industry as associate members. Associate members do not have voting rights but can participate in Chamber events and programs."
+    },
+    {
+      "q": "What is the role of the Rifah Chamber of Commerce and Industry in the local community?",
+      "a": "The Rifah Chamber of Commerce and Industry plays an important role in the local community by promoting economic development and job creation. The Chamber also supports various community initiatives and events."
+    },
+    {
+      "q": "How many chapters of the Rifah Chamber of Commerce and Industry are there across the states?",
+      "a": "The Rifah Chamber of Commerce and Industry has chapters in 18 states across the india."
+    },
+    {
+      "q": "What are the names of the states where the Rifah Chamber of Commerce and Industry has chapters?",
+      "a": "The Rifah Chamber of Commerce and Industry has chapters in the following states:[Karnataka, Mumbai, Bihar,UP West, UP East, Tamil Nadu, Rajasthan, Gujarat, Goa, Telangana, Maharashtra, MP, Punjab, AP, Delhi, West Bengal, Assam, Chhattisgarh]."
+    },
+    {
+      "q": "What are the benefits of having a Rifah Chamber of Commerce and Industry chapter in my state?",
+      "a": "Having a Rifah Chamber of Commerce and Industry chapter in your state can provide numerous benefits, including access to networking opportunities, business advice and support, advocacy on behalf of businesses, and discounts on various products and services."
+    },
+    {
+      "q": "How can I get involved with the Rifah Chamber of Commerce and Industry chapter in my state?",
+      "a": "You can get involved with the Rifah Chamber of Commerce and Industry chapter in your state by contacting the chapter directly or by attending their events."
+    },
+    {
+      "q": "What types of businesses are members of the Rifah Chamber of Commerce and Industry chapters?",
+      "a": "The Rifah Chamber of Commerce and Industry chapters have a diverse membership base, which includes small, medium, and large businesses from various sectors, such as manufacturing, retail, and services."
+    },
+    {
+      "q": "Does each Rifah Chamber of Commerce and Industry chapter offer the same services and benefits?",
+      "a": "While each Rifah Chamber of Commerce and Industry chapter offers similar services and benefits, there may be some variations depending on the needs and priorities of the businesses in each state."
+    },
+    {
+      "q": "Can non-business individuals join the Rifah Chamber of Commerce and Industry chapters?",
+      "a": "Yes, non-business individuals can join the Rifah Chamber of Commerce and Industry chapters as associate members. Associate members do not have voting rights but can participate in Chamber events and programs."
+    },
+    {
+      "q": "How can I contact the Rifah Chamber of Commerce and Industry chapter in my state?",
+      "a": "You can contact the Rifah Chamber of Commerce and Industry chapter in your state by phone, email, or through their website. The contact details are available on the Chamber's website."
+    }
+  ]
+}
