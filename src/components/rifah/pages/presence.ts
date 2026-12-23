@@ -13,6 +13,9 @@ const dial = (phone: string) => {
       : `+${digits}`;
 };
 
+const CHEV =
+  '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.500 4l6 6-6 6"/></svg>';
+
 export function presence(): Page {
   const tabs = p.states
     .map(
@@ -36,6 +39,6 @@ export function presence(): Page {
       acts: button("#states", "Find your state"),
       shape: "india",
     })}
-<section class="sc sts w" id="states"><h2 class="sr">States</h2><div class="stw"><div class="stl" role="tablist" aria-label="States">${tabs}</div><div class="stp">${panels}</div></div></section>`,
+<section class="sc sts w" id="states"><h2 class="sr">States</h2><div class="stw"><div class="stl" role="tablist" aria-label="States">${tabs}</div><div class="stb"><div class="sta"><button type="button" data-go="-1" aria-label="Previous state">${CHEV}<span></span></button><button type="button" data-go="0">All states</button><button type="button" data-go="1" aria-label="Next state"><span></span>${CHEV}</button></div>${panels}</div></div></section>`,
   };
 }

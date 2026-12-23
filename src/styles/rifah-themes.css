@@ -117,7 +117,7 @@
       .h3 article,
       .lead4 div,
       .oth a,
-      .stp article,
+      .stb article,
       .qt button,
       .ans,
       .qn,
@@ -127,13 +127,14 @@
     ) {
     background: var(--card);
   }
-  & .stp article {
+  & .stb article {
     box-shadow: none;
   }
   &
     :is(
       .lead4 a:hover,
       .stl button,
+      .sta button:nth-child(2),
       .chs li,
       .qt small,
       .qt button:hover,
@@ -308,7 +309,7 @@
   & .stp {
     background: linear-gradient(180deg, #f3f9ff00 0, #e6f2ff 14%, #d2e7ff);
   }
-  & .stp article {
+  & .stb article {
     background: #fff;
   }
   & .sn {

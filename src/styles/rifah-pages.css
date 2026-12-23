@@ -864,7 +864,7 @@
   color: #fff;
   background: linear-gradient(180deg, #1d3a73, #0a1836);
 }
-.stp article {
+.stb article {
   display: grid;
   grid-template-columns: 1fr 1.05fr;
   grid-template-rows: minmax(0, 1fr);
@@ -874,16 +874,20 @@
   background: #fff;
   box-shadow: 0 30px 54px -36px #0a1836;
 }
-.js .stp article:not(.on) {
+.js .stb article:not(.on) {
   display: none;
 }
-.js .stp .on > * {
+.js .stb .on > * {
   animation: fade 0.5s var(--e) both;
 }
-.stp article + article {
+/* previous state, all states, next state: phones and tablets */
+.sta {
+  display: none;
+}
+.stb article + article {
   margin-top: 20px;
 }
-.js .stp article + article {
+.js .stb article + article {
   margin-top: 0;
 }
 .si {
@@ -1369,7 +1373,7 @@
     --w: min(64vw, 380px);
   }
   .sv:empty {
-    height: 34svh;
+    height: clamp(230px, 42svh, 400px);
   }
   .sc {
     min-height: 0;
@@ -1396,15 +1400,70 @@
   .stw {
     grid-template-columns: 1fr;
   }
+  /* every state in view, then its card */
+  .sts h2.sr {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0 0 16px;
+    clip: auto;
+    clip-path: none;
+  }
   .stl {
-    display: flex;
-    overflow-x: auto;
-    margin-inline: calc(var(--g) * -1);
-    padding: 4px var(--g);
-    scrollbar-width: none;
+    grid-template-columns: repeat(auto-fill, minmax(98px, 1fr));
+    scroll-margin-top: 140px;
   }
   .stl button {
+    padding: 0;
+    text-align: center;
+    font-size: 13.5px;
+    box-shadow: inset 0 0 0 1px #6f9bd670;
+  }
+  .stb {
+    scroll-margin-top: 78px;
+  }
+  .js .sta {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .sta button {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 13px;
+    font-size: 13.5px;
+    font-weight: 500;
+    white-space: nowrap;
+    color: var(--red);
+    background: none;
+  }
+  .sta button:nth-child(2) {
+    padding: 0 11px;
+    color: var(--ink);
+    background: #e8f2fd;
+  }
+  .sta button:last-child {
+    justify-content: flex-end;
+  }
+  .sta svg {
     flex: none;
+    width: 16px;
+    height: 16px;
+  }
+  .sta button:first-child svg {
+    transform: scaleX(-1);
+  }
+  .stb article {
+    height: auto;
+    scroll-margin-top: 140px;
+  }
+  .chs {
+    overflow: visible;
   }
 }
 @media (max-width: 720px) {
@@ -1521,23 +1580,64 @@
     margin-top: 6px;
     animation: fade 0.45s var(--e);
   }
-  .stp article {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto auto;
-    height: auto;
+  .sh .lead {
+    font-size: 15.5px;
+    line-height: 1.6;
   }
-  .chs {
-    max-height: 210px;
+  /* the picture, then the cities, then the contact details */
+  .stb article {
+    display: flex;
+    flex-direction: column;
+    border-radius: 22px;
+  }
+  .si {
+    display: contents;
+  }
+  .si img {
+    aspect-ratio: 2.15;
+    object-position: 50% 12%;
   }
   .sd {
-    padding: 18px 18px 22px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    gap: 10px;
+    padding: 14px 16px 18px;
+  }
+  .cn {
+    margin: 0;
+    font-size: 14px;
+  }
+  .chs {
+    grid-column: 1 / -1;
+    gap: 6px;
+  }
+  .chs li {
+    padding: 3px 10px;
+    font-size: 13px;
+  }
+  .si dl {
+    order: 1;
+    gap: 0;
+    padding: 8px 16px 14px;
+    color: #fff;
+    background: linear-gradient(180deg, #123a80, #0a1836);
   }
   .si dl div {
-    grid-template-columns: 100px 1fr;
+    grid-template-columns: 20px 1fr;
+    align-items: center;
+    min-height: 44px;
+  }
+  .si dt span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
   .si dd a {
     display: inline-block;
-    padding-block: 3px;
+    padding-block: 10px;
   }
   .fan {
     height: 330px;
