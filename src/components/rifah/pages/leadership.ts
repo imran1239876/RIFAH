@@ -3,12 +3,6 @@ import { brief, esc, hero, portraits, type Page } from "./parts.ts";
 
 export const groups = content.leadership;
 
-/* wide rooms, not small groups: nobody here should be taken for the leaders */
-const PHOTOS = [
-  { src: "hall", alt: "A full hall at the Trichy chapter meeting" },
-  { src: "tumkur", alt: "Members at the Tumkur chapter meeting" },
-];
-
 export function leadership(slug: string): Page {
   const g = groups.find((x) => x.slug === slug);
   if (!g) throw new Error(`Unknown leadership group: ${slug}`);
@@ -29,8 +23,9 @@ export function leadership(slug: string): Page {
       title: g.title,
       sub: g.heading,
       text: g.text,
-      photo: PHOTOS[groups.indexOf(g) % 2],
+      short: true,
     })}
-<section class="sc ppl w" id="people"><div class="side"><h2>Our Leadership</h2><nav class="tb4" aria-label="Our Leadership">${tabs}</nav></div>${portraits(g.people, g.title)}</section>`,
+<nav class="lead4 w" aria-label="Our Leadership"><div>${tabs}</div></nav>
+<section class="sc ppl w" id="people"><h2 class="sr">${esc(g.title)}</h2>${portraits(g.people, g.title)}</section>`,
   };
 }

@@ -62,13 +62,13 @@ export function hero(o: {
   acts?: string;
   shape?: string;
   visual?: string;
-  /** One wide photo in a shorter opening, so the page below shows sooner. */
-  photo?: { src: string; alt: string };
+  /** A short, centred opening, for pages whose content should show at once. */
+  short?: boolean;
 }): string {
   const trail = [["/", "Home"] as [string, string], ...(o.trail ?? [])]
     .map(([href, label]) => `<a href="${href}">${esc(label)}</a>`)
     .join("<i>/</i>");
-  return `<section class="sh w${o.photo ? " wide" : ""}"><canvas class="lt" data-shape="${o.shape ?? ""}" aria-hidden="true"></canvas><div class="hx"><nav class="cr" aria-label="Breadcrumb">${trail}<i>/</i><span aria-current="page">${esc(o.title)}</span></nav><h1>${esc(o.title)}</h1>${o.sub ? `<p class="su">${esc(o.sub)}</p>` : ""}${o.text.map((t) => `<p class="lead">${esc(t)}</p>`).join("")}${o.acts ? `<div class="acts">${o.acts}</div>` : ""}</div><div class="sv">${o.photo ? `<img src="/rifah/${o.photo.src}.webp" alt="${esc(o.photo.alt)}" width="1280" height="899" fetchpriority="high">` : (o.visual ?? "")}</div></section>`;
+  return `<section class="sh w${o.short ? " mid" : ""}"><canvas class="lt" data-shape="${o.shape ?? ""}" aria-hidden="true"></canvas><div class="hx"><nav class="cr" aria-label="Breadcrumb">${trail}<i>/</i><span aria-current="page">${esc(o.title)}</span></nav><h1>${esc(o.title)}</h1>${o.sub ? `<p class="su">${esc(o.sub)}</p>` : ""}${o.text.map((t) => `<p class="lead">${esc(t)}</p>`).join("")}${o.acts ? `<div class="acts">${o.acts}</div>` : ""}</div>${o.short ? "" : `<div class="sv">${o.visual ?? ""}</div>`}</section>`;
 }
 
 /** Event photos that turn slowly in a ring. */
@@ -77,4 +77,4 @@ export const photoRing = (ids: number[]): string =>
 
 /** People, wherever they are shown: a large portrait with the name below it. */
 export const portraits = (people: Person[], label: string): string =>
-  `<ul class="crew" aria-label="${esc(label)}">${people.map((p) => `<li data-in data-tilt><i><img src="/rifah/people/${p.img}.webp" alt="${esc(p.name)}" width="480" height="600" loading="lazy"></i><h3>${esc(p.name)}</h3>${p.role ? `<p>${esc(p.role)}</p>` : ""}</li>`).join("")}</ul>`;
+  `<ul class="crew" aria-label="${esc(label)}">${people.map((p, i) => `<li data-in data-tilt><i><img src="/rifah/people/${p.img}.webp" alt="${esc(p.name)}" width="480" height="600"${i < 4 ? "" : ' loading="lazy"'}></i><h3>${esc(p.name)}</h3>${p.role ? `<p>${esc(p.role)}</p>` : ""}</li>`).join("")}</ul>`;
