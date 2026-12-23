@@ -1775,10 +1775,13 @@ float tw=.8+.2*sin(time*(1.+h*2.)+h2*30.);float fog=clamp(1.15-(3.4-p.z-2.3)*.32
       arcs && arcs();
       kick();
     };
+  /* counts the panel's changes, so a late answer cannot replace a newer one */
+  let turn = 0;
   const ic = (d) =>
       `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`,
     BK = `<button class="bk" type="button">${ic('<path d="M15 5l-7 7 7 7"/>')}All states</button>`,
     open = (h, bk = BK) => {
+      turn++;
       $("res").innerHTML = h ? bk + h : "";
       document.querySelector(".pan").classList.toggle("open", !!h);
       $("res").scrollTop = 0;
@@ -1821,6 +1824,8 @@ float tw=.8+.2*sin(time*(1.+h*2.)+h2*30.);float fog=clamp(1.15-(3.4-p.z-2.3)*.32
     (info ||= fetch("/rifah/chapters.json").then((r) =>
       r.ok ? r.json() : Promise.reject(r.status),
     ));
+  /* read ahead while the visitor is still on the section before the map */
+  near($("presence"), () => details().catch(() => (info = 0)), "100% 0px");
   const day = (d) =>
     new Date(d + "T00:00").toLocaleDateString("en-IN", {
       day: "numeric",
@@ -1831,11 +1836,30 @@ float tw=.8+.2*sin(time*(1.+h*2.)+h2*30.);float fog=clamp(1.15-(3.4-p.z-2.3)*.32
     const k = C.findIndex((s) => s.c.some((c) => c[1] == path)),
       s = C[k],
       name = s.c.find((c) => c[1] == path)[0];
+    const show = (h) => {
+      open(
+        h,
+        `<button class="bk" type="button" data-s="${k}">${ic('<path d="M15 5l-7 7 7 7"/>')}${s.n} chapters</button>`,
+      );
+      $("res").querySelector(".bk").focus({ preventScroll: true });
+    };
+    mark(k);
+    sel = k;
+    at = city = CH.findIndex((c) => c.s == k && c.n == name);
+    $("q").value = "";
+    upd();
+    hov(-1);
+    show(
+      `<div class="hdr"><h3>${E(name)}<small>${s.n}</small></h3></div><p>Loading…</p>`,
+    );
+    const mine = turn;
     let D;
     try {
       D = await details();
+      if (turn != mine) return;
     } catch {
       info = 0;
+      if (turn != mine) return;
       location.href = "https://rifah.org" + path;
       return;
     }
@@ -1851,20 +1875,12 @@ float tw=.8+.2*sin(time*(1.+h*2.)+h2*30.);float fog=clamp(1.15-(3.4-p.z-2.3)*.32
       here = next.find((e) => e.chapter == name),
       ev = here || next[0],
       t = own ? [tel, tel, mail] : s.t;
-    mark(k);
-    sel = k;
-    at = city = CH.findIndex((c) => c.s == k && c.n == name);
-    $("q").value = "";
-    upd();
-    hov(-1);
-    open(
+    show(
       `<div class="hdr"><h3>${E(name)}<small>${own ? s.n : s.n + " contact"}</small></h3></div><div class="ct">${man ? `<p>${ic(MAN)}<span>${E(man)}, President</span></p>` : ""}${t[0] ? `<a href="tel:${t[1]}">${ic(TEL)}${E(t[0])}</a>` : ""}${t[2] ? `<a href="mailto:${t[2]}">${ic(MAIL)}${E(t[2])}</a>` : ""}</div>` +
         (ev
           ? `<a class="nxt" href="/events/${ev.slug}"><small>${here ? "Next event" : "Next event in " + s.n}</small><b>${E(ev.title)}</b><span>${day(ev.d)}${here ? "" : ", " + E(ev.chapter)}</span></a>`
           : `<a class="nxt" href="/events/upcoming-events"><b>Upcoming Events</b></a>`),
-      `<button class="bk" type="button" data-s="${k}">${ic('<path d="M15 5l-7 7 7 7"/>')}${s.n} chapters</button>`,
     );
-    $("res").querySelector(".bk").focus({ preventScroll: true });
   };
   /* the chapter's light under the pointer, once a state is open */
   const light = (e) => {
