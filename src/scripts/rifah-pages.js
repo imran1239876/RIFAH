@@ -327,6 +327,8 @@ all(".lt").forEach((cv) => {
       (Math.random() - 0.5) * 4,
     ]),
     flat = cv.dataset.shape === "india";
+  /* on phones the shape stands in its own room under the button */
+  const room = cv.parentNode.querySelector(".sv:empty");
   let W = 0,
     H = 0,
     mx = 0,
@@ -370,10 +372,14 @@ all(".lt").forEach((cv) => {
       ay += (my - ay) * 0.05;
       const small = W < 1000,
         R = small
-          ? Math.min(W * 0.38, H * 0.17)
+          ? Math.min(W * 0.38, room ? room.offsetHeight * 0.4 : H * 0.17)
           : Math.min(W * 0.21, H * (flat ? 0.38 : 0.36)),
         cx = small ? W / 2 : W * 0.735,
-        cy = small ? H * 0.8 : H * (flat ? 0.6 : 0.56),
+        cy = small
+          ? room
+            ? room.offsetTop + room.offsetHeight * 0.54
+            : H * 0.8
+          : H * (flat ? 0.6 : 0.56),
         turn = (flat ? Math.sin(s * 0.5) * 0.42 : s * 0.28) + ax * 0.5,
         tip = (flat ? -0.22 : 0.26) + ay * 0.25,
         a = Math.cos(turn),
@@ -438,17 +444,34 @@ if (tabs.length) {
         .classList.toggle("on", on);
     });
     if (focus) tab.focus();
-    const list = tab.parentNode;
-    if (list.scrollWidth > list.clientWidth)
-      list.scrollTo({
-        left: tab.offsetLeft - list.clientWidth / 2 + tab.offsetWidth / 2,
-        behavior: calm ? "auto" : "smooth",
-      });
+    /* phones: the names of the states on both sides */
+    const at = tabs.indexOf(tab);
+    all(".sta [aria-label]").forEach((b) => {
+      const to = tabs[(at + +b.dataset.go + tabs.length) % tabs.length];
+      b.querySelector("span").textContent = to.textContent;
+      b.setAttribute(
+        "aria-label",
+        `${b.dataset.go > 0 ? "Next" : "Previous"} state: ${to.textContent}`,
+      );
+      b.onclick = () => pick(to);
+    });
+  };
+  const bar = document.querySelector(".sta"),
+    show = (e) =>
+      bar.offsetHeight &&
+      e.scrollIntoView({ behavior: calm ? "auto" : "smooth" });
+  bar.querySelector('[data-go="0"]').onclick = () => {
+    const open = tabs.find((x) => x.getAttribute("aria-selected") === "true");
+    open.focus({ preventScroll: true });
+    show(open.parentNode);
   };
   const fromHash = () =>
     tabs.find((x) => "#" + x.getAttribute("aria-controls") === location.hash);
   tabs.forEach((x, i) => {
-    x.onclick = () => pick(x);
+    x.onclick = () => {
+      pick(x);
+      show(bar.parentNode);
+    };
     x.onkeydown = (e) => {
       const go = { ArrowDown: 2, ArrowUp: -2, ArrowRight: 1, ArrowLeft: -1 }[
           e.key
