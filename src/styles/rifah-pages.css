@@ -103,7 +103,7 @@
   min-height: 100svh;
   padding-block: 104px 48px;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
   gap: clamp(32px, 4vw, 72px);
   align-items: center;
   color: #fff;
@@ -169,7 +169,7 @@
 
 /* turning photos */
 .ring {
-  --w: clamp(170px, min(19vw, 40svh), 300px);
+  --w: clamp(170px, min(18vw, 40svh), 250px);
   position: relative;
   height: calc(var(--w) * 1.25 + 84px);
   perspective: 1300px;
@@ -199,7 +199,7 @@
   object-fit: cover;
 }
 .pho {
-  --w: clamp(250px, min(30vw, 66svh), 470px);
+  --w: clamp(210px, min(22vw, 66svh), 300px);
   height: calc(var(--w) * 0.72);
 }
 .pho img {
@@ -897,6 +897,9 @@
     grid-template-columns: 1fr;
     align-content: center;
     padding-block: 100px 40px;
+  }
+  .pho {
+    --w: min(64vw, 380px);
   }
   .sv:empty {
     height: 34svh;
