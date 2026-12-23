@@ -114,8 +114,8 @@
         "img",
         "trip-3",
         "Kariakoo Market, Dar Es Salaam, Tanzania",
-        900,
-        1200,
+        750,
+        1000,
         "Kariakoo Market, Dar Es Salaam, Tanzania"
       ],
       [
@@ -130,8 +130,8 @@
         "img",
         "trip-2",
         "A Rifah networking meet in a large hall",
-        1200,
-        875,
+        1000,
+        729,
         "Networking meet with Kenyan Chamber of Commerce in Nairobi"
       ],
       [
@@ -166,8 +166,8 @@
         "img",
         "trip-4",
         "Photographs and text about the history of banking in the National Museum of Nairobi",
-        820,
-        1200,
+        684,
+        1000,
         "A picture clicked in the National Museum of Nairobi explaining the role of Indians in the African Banking ecosystem."
       ],
       ["h2", "8th May 2026"],
@@ -274,6 +274,18 @@
     "date": "2026-07-03",
     "published": "July 03, 2026",
     "cover": 5,
+    "contents": [
+      [4, "how do you assess the current global trade environment"],
+      [45, "what kind of policy measures should the Indian government adopt"],
+      [
+        69,
+        "what advice would you like to give to entrepreneurs, business owners, and young professionals"
+      ],
+      [
+        79,
+        "What would be your advice, suggestion, and vision for the Indian economy over the next five years"
+      ]
+    ],
     "body": [
       [
         "p",

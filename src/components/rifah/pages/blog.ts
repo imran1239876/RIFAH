@@ -18,6 +18,11 @@ interface Article {
   published: string;
   /** Number of the cover picture in /public/rifah/blog. */
   cover: number;
+  /**
+   * Table of contents, as block number and words, for an article without
+   * headings of its own.
+   */
+  contents?: [number, string][];
   body: Block[];
 }
 /** Newest first. */
@@ -91,10 +96,55 @@ const block = (b: Block): string => {
   return `<${kind}>${html}</${kind}>`;
 };
 
+/** What the sidebar lists: headings, or else paragraphs that open in bold. */
+const contents = (a: Article): [number, string][] => {
+  if (a.contents) return a.contents;
+  const find = (match: (b: Block) => string | undefined) =>
+    a.body.flatMap((b, i): [number, string][] => {
+      const words = match(b);
+      return words ? [[i, words]] : [];
+    });
+  const headings = find(([kind, html]) =>
+    kind === "h2" && !String(html).endsWith(":") ? String(html) : undefined,
+  );
+  return headings.length
+    ? headings
+    : find(
+        ([kind, html]) =>
+          (kind === "p" &&
+            /^<strong>(.+?):\s*<\/strong>/.exec(String(html))?.[1]) ||
+          undefined,
+      );
+};
+
+/** Titles with one large cover beside them, which follows the title in use. */
+const recent = (list: Article[]) =>
+  `<section class="rcb"><div class="w"><div class="bh"><h2>Recent Blogs</h2><a class="go" href="/blog">View All ${ICON.arrow}</a></div><div class="rcg"><div class="stg" aria-hidden="true" data-tilt>${list
+    .map(
+      (a, i) =>
+        `<a href="${url(a)}" tabindex="-1"${i ? "" : ' class="on"'}>${cover(a, "(max-width: 999px) 1px, 560px")}</a>`,
+    )
+    .join("")}</div><ul>${list
+    .map(
+      (a, i) =>
+        `<li${i ? "" : ' class="on"'}><a href="${url(a)}"><i>${cover(a, "(max-width: 999px) 130px, 1px")}</i><span><b>${esc(a.title)}</b><time datetime="${a.date}">${a.published}</time></span>${ICON.arrow}</a></li>`,
+    )
+    .join("")}</ul></div></div></section>`;
+
 export function blog(slug: string): Page {
   const a = articles.find((x) => x.slug === slug);
   if (!a) throw new Error(`No blog called ${slug}`);
-  const others = articles.filter((x) => x !== a).slice(0, 3);
+  const others = articles.filter((x) => x !== a).slice(0, 4);
+  const list = contents(a);
+  const marks = new Set(list.map(([i]) => i));
+  const text = a.body
+    .map((b, i) =>
+      marks.has(i) ? block(b).replace(/^<\w+/, `$& id="s${i}"`) : block(b),
+    )
+    .join("");
+  const toc = list.length
+    ? `<details class="toc" open><summary>Table of Contents</summary><nav aria-label="Table of Contents"><ol>${list.map(([i, words]) => `<li><a href="#s${i}">${words}</a></li>`).join("")}</ol></nav></details>`
+    : "";
   return {
     title: a.title,
     description: summary(a),
@@ -107,7 +157,7 @@ export function blog(slug: string): Page {
       extra: day(a),
       visual: `<i class="cv" data-tilt>${cover(a, "(max-width: 999px) 92vw, 680px", true)}</i>`,
     })}
-<article class="art">${a.body.map(block).join("")}</article>
-<section class="bll w"><div class="bh"><h2>Recent Blogs</h2><a class="go" href="/blog">View All ${ICON.arrow}</a></div>${cards(others)}</section>`,
+<div class="rdg${toc ? " side" : ""}">${toc}<article class="art">${text}</article></div>
+${recent(others)}`,
   };
 }
