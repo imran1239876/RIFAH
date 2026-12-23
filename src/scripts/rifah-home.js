@@ -861,14 +861,6 @@ window.IMG = {
     mix = (a, b, t) => a + (b - a) * t,
     calm = matchMedia("(prefers-reduced-motion:reduce)").matches,
     fine = matchMedia("(hover:hover)").matches;
-  const h1 = document.querySelector("h1");
-  h1.innerHTML = h1
-    .getAttribute("aria-label")
-    .split(" ")
-    .map(
-      (w, i) => `<span aria-hidden="true"><i style="--i:${i}">${w}</i></span>`,
-    )
-    .join(" ");
   /* India as a dot grid. The outline is approximate and drawn for this design. */
   const IN = INDIA,
     LAND = [];
@@ -943,13 +935,13 @@ window.IMG = {
       m = CH[c],
       l = LAND[i - CH.length];
     if (i < CH.length) {
-      P[1].set([m.x, m.y, 0.012], i * 3);
+      P[2].set([m.x, m.y, 0.012], i * 3);
       ID.set([m.s, c, 1], i * 3);
     } else if (l) {
-      P[1].set([l[0], l[1], 0], i * 3);
+      P[2].set([l[0], l[1], 0], i * 3);
       ID.set([-9, -9, 0], i * 3);
     } else {
-      P[1].set([m.x, m.y, 0], i * 3);
+      P[2].set([m.x, m.y, 0], i * 3);
       ID.set([-9, -9, -1], i * 3);
     }
   }
@@ -959,12 +951,12 @@ window.IMG = {
       a = i * 2.39996;
     FP[0].push([Math.cos(a) * r * 1.06, y * 1.06, Math.sin(a) * r * 1.06]);
     const b = (i / F) * 6.2832;
-    FP[1].push([
+    FP[2].push([
       Math.cos(a) * r * 5,
       y * 4,
       Math.abs(Math.sin(a) * r) * 3 + 1.5,
     ]);
-    FP[2].push([
+    FP[1].push([
       ((i % 12) - 5.5) * 0.62 + (i % 24 > 11 ? 0.3 : 0),
       (((i / 12) | 0) - 2) * 0.86,
       -2.2 - rnd() * 0.8,
@@ -996,14 +988,14 @@ window.IMG = {
         [
           (a[j * 2] - W / 2) / (W / 2) + ga() * 0.002,
           -(a[j * 2 + 1] - H / 2) / (W / 2) + ga() * 0.002,
-          ga() * (o == 2 ? 0.01 : 0.05),
+          ga() * (o == 1 ? 0.01 : 0.05),
         ],
         i * 3,
       );
     }
-    if (o == 2)
+    if (o == 1)
       for (let i = 0; i < N; i += 9)
-        P[2].set([ga() * 2.4, ga() * 1.5, -0.6 - rnd()], i * 3);
+        P[1].set([ga() * 2.4, ga() * 1.5, -0.6 - rnd()], i * 3);
   };
   const shuffle = (o) => {
     for (let i = N - 1; i > 0; i--) {
@@ -1091,9 +1083,9 @@ float tw=.8+.2*sin(time*(1.+h*2.)+h2*30.);float fog=clamp(1.15-(3.4-p.z-2.3)*.32
         gl.enableVertexAttribArray(l);
         gl.vertexAttribPointer(l, n, gl.FLOAT, false, st * 4, of * 4);
       };
-    word("3,439", 2);
+    word("3,439", 1);
     word("RIFAH", 3);
-    shuffle(2);
+    shuffle(1);
     shuffle(3);
     const PB = P.map((p) => buf(p)),
       IB = buf(ID),
@@ -1105,11 +1097,11 @@ float tw=.8+.2*sin(time*(1.+h*2.)+h2*30.);float fog=clamp(1.15-(3.4-p.z-2.3)*.32
     at(FB, 2, 2, 9, 7);
     const FD = new Float32Array(F * 54);
     document.fonts.load('600 230px "Poppins"').then(() => {
-      word("3,439", 2);
+      word("3,439", 1);
       word("RIFAH", 3);
-      shuffle(2);
+      shuffle(1);
       shuffle(3);
-      [2, 3].forEach((i) => {
+      [1, 3].forEach((i) => {
         gl.bindBuffer(gl.ARRAY_BUFFER, PB[i]);
         gl.bufferData(gl.ARRAY_BUFFER, P[i], gl.STATIC_DRAW);
       });
@@ -1210,7 +1202,11 @@ float tw=.8+.2*sin(time*(1.+h*2.)+h2*30.);float fog=clamp(1.15-(3.4-p.z-2.3)*.32
       t0 = performance.now();
       kick();
     };
-    addEventListener("rifah-images", () => (im.src = window.IMG.faces));
+    addEventListener(
+      "rifah-images",
+      () =>
+        (im.src = innerWidth <= 820 ? "/rifah/faces-s.webp" : window.IMG.faces),
+    );
     const rot = (x, y) => {
         const a = Math.cos(x),
           b = Math.sin(x),
@@ -1254,7 +1250,7 @@ float tw=.8+.2*sin(time*(1.+h*2.)+h2*30.);float fog=clamp(1.15-(3.4-p.z-2.3)*.32
     const size = () => {
       W = cv.clientWidth;
       H = cv.clientHeight;
-      dpr = Math.min(devicePixelRatio || 1, 1.6) * q;
+      dpr = Math.min(devicePixelRatio || 1, W <= 820 ? 1.25 : 1.6) * q;
       cv.width = W * dpr;
       cv.height = H * dpr;
       asp = W / H;
@@ -1264,11 +1260,19 @@ float tw=.8+.2*sin(time*(1.+h*2.)+h2*30.);float fog=clamp(1.15-(3.4-p.z-2.3)*.32
       G = {
         map: y("presence"),
         num: y("numbers"),
-        ev: y("events"),
+        ev: y("steps"),
         end: y("end"),
         endb: y("end") + $("end").offsetHeight,
         vh: innerHeight,
       };
+      /* phones: the whole globe fits between the buttons and the screen's end */
+      const top =
+          document.querySelector(".hero .acts").getBoundingClientRect().bottom +
+          scrollY +
+          14,
+        room = innerHeight - 10 - top;
+      G.gs = ((Math.min(W - 16, room) / H) * HH) / 1.36;
+      G.gy = (1 - (2 * top + room) / H) * HH;
       const bx = (d, e) => {
           const a = document
               .querySelector(d + " .dock")
@@ -1278,7 +1282,7 @@ float tw=.8+.2*sin(time*(1.+h*2.)+h2*30.);float fog=clamp(1.15-(3.4-p.z-2.3)*.32
         },
         n = bx(".num", "#bn");
       G.ny = (1 - (n[1] + n[3]) / H) * HH;
-      G.ns = (((n[2] - n[0]) / W) * 2 * hw) / WW[2];
+      G.ns = (((n[2] - n[0]) / W) * 2 * hw) / WW[1];
       const pb = bx(".map", ".pan"),
         L = mob ? 14 : pb[2] + 30,
         Rr = W - (mob ? 14 : 24),
@@ -1297,11 +1301,11 @@ float tw=.8+.2*sin(time*(1.+h*2.)+h2*30.);float fog=clamp(1.15-(3.4-p.z-2.3)*.32
     const conf = (k) =>
       k == 0
         ? mob
-          ? { s: 0.74 * Math.min(1.2, hw / 0.71), o: [0, -1.2, 0] }
+          ? { s: G.gs, o: [0, G.gy, 0] }
           : { s: Math.min(0.84, hw * 0.36), o: [hw * 0.48, -0.15, 0] }
-        : k == 1
+        : k == 2
           ? { s: G.ms, o: G.mo }
-          : k == 2
+          : k == 1
             ? { s: G.ns, o: [0, G.ny, 0] }
             : {
                 s: mob ? hw * 0.84 : Math.min(hw * 0.6, 0.92),
@@ -1310,9 +1314,9 @@ float tw=.8+.2*sin(time*(1.+h*2.)+h2*30.);float fog=clamp(1.15-(3.4-p.z-2.3)*.32
     const rt = (k, T) =>
       k == 0
         ? rot(pit + ey * 0.1, yaw)
-        : k == 1
+        : k == 2
           ? rot(-0.1 + ey * 0.05, ex * 0.1)
-          : k == 2
+          : k == 1
             ? rot(0, 0)
             : rot(ey * 0.12, ex * 0.22 + Math.sin(T * 0.3) * 0.05);
     const scl = (m, s) => m.map((v) => v * s);
@@ -1353,6 +1357,8 @@ float tw=.8+.2*sin(time*(1.+h*2.)+h2*30.);float fog=clamp(1.15-(3.4-p.z-2.3)*.32
       LE.push($("lab").appendChild(document.createElement("span")));
     draw = (now) => {
       raf = 0;
+      /* phones draw every second frame, to save the battery */
+      if (mob && last && now - last < 28) return kick();
       const y = scrollY,
         vis = y < G.ev + G.vh * 0.55 || y > G.end - G.vh * 1.5;
       cv.style.visibility = vis ? "" : "hidden";
@@ -1361,6 +1367,8 @@ float tw=.8+.2*sin(time*(1.+h*2.)+h2*30.);float fog=clamp(1.15-(3.4-p.z-2.3)*.32
           ? Math.max(0, y - (G.endb - G.vh))
           : Math.max(0, y - (G.ev - G.vh));
       cv.style.transform = off ? `translateY(${-off}px)` : "";
+      /* the state picture belongs to the map only */
+      if (y > G.ev - G.vh * 0.6 && $("sc").classList.contains("on")) hov(-1);
       if (!vis) {
         $("lab").style.visibility = "hidden";
         cur = y > G.ev + G.vh ? 3 : cur;
@@ -1370,7 +1378,7 @@ float tw=.8+.2*sin(time*(1.+h*2.)+h2*30.);float fog=clamp(1.15-(3.4-p.z-2.3)*.32
       const dt = last ? Math.min(50, now - last) : 16;
       if (last && !calm && now - t0 > 3500) {
         slow = slow * 0.95 + (now - last) * 0.05;
-        if (slow > 30 && q > 0.55) {
+        if (slow > (mob ? 46 : 30) && q > 0.55) {
           q *= 0.8;
           slow = 16;
           size();
@@ -1402,7 +1410,7 @@ float tw=.8+.2*sin(time*(1.+h*2.)+h2*30.);float fog=clamp(1.15-(3.4-p.z-2.3)*.32
         cb = conf(b),
         Ra = rt(a, T),
         Rb = rt(b, T),
-        mp = a == 1 ? 1 - t : b == 1 ? t : 0;
+        mp = a == 2 ? 1 - t : b == 2 ? t : 0;
       gl.viewport(0, 0, cv.width, cv.height);
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT);
@@ -1421,8 +1429,8 @@ float tw=.8+.2*sin(time*(1.+h*2.)+h2*30.);float fog=clamp(1.15-(3.4-p.z-2.3)*.32
         gl.drawArrays(gl.LINES, 0, LN);
       }
       if (mp > 0.55 && arcs.n) {
-        const m = a == 1 ? Ra : Rb,
-          c = a == 1 ? ca : cb;
+        const m = a == 2 ? Ra : Rb,
+          c = a == 2 ? ca : cb;
         gl.useProgram(lin.p);
         gl.bindVertexArray(AV);
         gl.uniform1f(lin.u.asp, asp);
@@ -1451,7 +1459,7 @@ float tw=.8+.2*sin(time*(1.+h*2.)+h2*30.);float fog=clamp(1.15-(3.4-p.z-2.3)*.32
       gl.uniform1f(u.sel, sel >= 0 ? sel : city < 0 ? hs : -1);
       gl.uniform1f(u.city, city);
       gl.uniform1f(u.mp, mp);
-      const nm = sm(cl((cur - 1.8) / 0.17)) * (1 - cl((cur - 2) / 0.2));
+      const nm = sm(cl((cur - 0.8) / 0.17)) * (1 - cl((cur - 1) / 0.2));
       gl.uniform1f(u.nm, nm);
       $("bn").style.opacity = nm;
       gl.uniform1f(u.hr, a == 0 ? 1 - t : 0);
@@ -1463,15 +1471,15 @@ float tw=.8+.2*sin(time*(1.+h*2.)+h2*30.);float fog=clamp(1.15-(3.4-p.z-2.3)*.32
         pt = null;
         wb.classList.remove("on");
       }
-      if (ready && Math.abs(cur - 1) > 0.02) {
+      if (ready && Math.abs(cur - 2) > 0.02) {
         const al = [1, 0, 0, 1],
-          sz = [mob ? 0.125 : 0.122, 0.3, 0.24, mob ? 0.1 : 0.14],
+          sz = [mob ? 0.125 : 0.122, 0.24, 0.3, mob ? 0.1 : 0.14],
           R3 = (k) =>
             k == 3
               ? rot(0.2, T * 0.12)
-              : k == 2
+              : k == 1
                 ? rot(ey * 0.05, ex * 0.06)
-                : k == 1
+                : k == 2
                   ? rot(0, 0)
                   : null,
           Q = [];
@@ -1480,13 +1488,13 @@ float tw=.8+.2*sin(time*(1.+h*2.)+h2*30.);float fog=clamp(1.15-(3.4-p.z-2.3)*.32
           oa =
             a == 3
               ? [0, ca.o[1] - (mob ? 0.3 : 0.4), mob ? -0.4 : -1]
-              : a == 2
+              : a == 1
                 ? [0, 0, 0]
                 : ca.o,
           ob =
             b == 3
               ? [0, cb.o[1] - (mob ? 0.3 : 0.4), mob ? -0.4 : -1]
-              : b == 2
+              : b == 1
                 ? [0, 0, 0]
                 : cb.o,
           rs = mob ? Math.min(0.8, hw * 0.42) : 0.86,
@@ -1608,8 +1616,8 @@ float tw=.8+.2*sin(time*(1.+h*2.)+h2*30.);float fog=clamp(1.15-(3.4-p.z-2.3)*.32
         hs >= 0 && hov(-1);
       }
       if (on) {
-        const m = a == 1 ? Ra : Rb,
-          c = a == 1 ? ca : cb;
+        const m = a == 2 ? Ra : Rb,
+          c = a == 2 ? ca : cb;
         prj = (x, y) => {
           const p = ap(m, [x, y, 0], c.s, c.o),
             w = 3.4 - p[2];
@@ -1666,6 +1674,10 @@ float tw=.8+.2*sin(time*(1.+h*2.)+h2*30.);float fog=clamp(1.15-(3.4-p.z-2.3)*.32
     };
     size();
     arcs();
+    document.fonts.ready.then(() => {
+      size();
+      kick();
+    });
     addEventListener("scroll", kick, { passive: true });
     new ResizeObserver(() => {
       size();
@@ -1766,8 +1778,8 @@ float tw=.8+.2*sin(time*(1.+h*2.)+h2*30.);float fog=clamp(1.15-(3.4-p.z-2.3)*.32
   const ic = (d) =>
       `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`,
     BK = `<button class="bk" type="button">${ic('<path d="M15 5l-7 7 7 7"/>')}All states</button>`,
-    open = (h) => {
-      $("res").innerHTML = h ? BK + h : "";
+    open = (h, bk = BK) => {
+      $("res").innerHTML = h ? bk + h : "";
       document.querySelector(".pan").classList.toggle("open", !!h);
       $("res").scrollTop = 0;
     };
@@ -1794,7 +1806,84 @@ float tw=.8+.2*sin(time*(1.+h*2.)+h2*30.);float fog=clamp(1.15-(3.4-p.z-2.3)*.32
     b.classList.add("on");
     kick();
   }
+  const PIN =
+      '<path d="M12 21.500s7-6.200 7-11.700a7 7 0 0 0-14 0c0 5.500 7 11.700 7 11.700z"/><circle cx="12" cy="9.800" r="2.600"/>',
+    TEL =
+      '<path d="M6.5 3.5h3l1.5 4.2-2 1.5a12 12 0 0 0 5.800 5.800l1.500-2 4.200 1.500v3a2 2 0 0 1-2.200 2A17 17 0 0 1 4.500 5.700a2 2 0 0 1 2-2.200z"/>',
+    MAIL =
+      '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.500 6.200L20.500 7"/>',
+    MAN =
+      '<circle cx="12" cy="8" r="4"/><path d="M4.500 20.500c.8-4 3.800-6 7.500-6s6.700 2 7.500 6"/>';
+  /* one chapter: its contact and the next event. `at` is the chapter shown. */
+  let at = -1,
+    info;
+  const details = () =>
+    (info ||= fetch("/rifah/chapters.json").then((r) =>
+      r.ok ? r.json() : Promise.reject(r.status),
+    ));
+  const day = (d) =>
+    new Date(d + "T00:00").toLocaleDateString("en-IN", {
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+    });
+  const town = async (path) => {
+    const k = C.findIndex((s) => s.c.some((c) => c[1] == path)),
+      s = C[k],
+      name = s.c.find((c) => c[1] == path)[0];
+    let D;
+    try {
+      D = await details();
+    } catch {
+      info = 0;
+      location.href = "https://rifah.org" + path;
+      return;
+    }
+    const [tel, mail, man] = D.contacts[path.replace("/states/", "")] || [],
+      own = tel || mail,
+      n = new Date(),
+      now = new Date(n - n.getTimezoneOffset() * 6e4)
+        .toISOString()
+        .slice(0, 10),
+      next = D.events
+        .filter((e) => e.d >= now && e.state == s.n)
+        .sort((a, b) => (a.d + a.t < b.d + b.t ? -1 : 1)),
+      here = next.find((e) => e.chapter == name),
+      ev = here || next[0],
+      t = own ? [tel, tel, mail] : s.t;
+    mark(k);
+    sel = k;
+    at = city = CH.findIndex((c) => c.s == k && c.n == name);
+    $("q").value = "";
+    upd();
+    hov(-1);
+    open(
+      `<div class="hdr"><h3>${E(name)}<small>${own ? s.n : s.n + " contact"}</small></h3></div><div class="ct">${man ? `<p>${ic(MAN)}<span>${E(man)}, President</span></p>` : ""}${t[0] ? `<a href="tel:${t[1]}">${ic(TEL)}${E(t[0])}</a>` : ""}${t[2] ? `<a href="mailto:${t[2]}">${ic(MAIL)}${E(t[2])}</a>` : ""}</div>` +
+        (ev
+          ? `<a class="nxt" href="/events/${ev.slug}"><small>${here ? "Next event" : "Next event in " + s.n}</small><b>${E(ev.title)}</b><span>${day(ev.d)}${here ? "" : ", " + E(ev.chapter)}</span></a>`
+          : `<a class="nxt" href="/events/upcoming-events"><b>Upcoming Events</b></a>`),
+      `<button class="bk" type="button" data-s="${k}">${ic('<path d="M15 5l-7 7 7 7"/>')}${s.n} chapters</button>`,
+    );
+    $("res").querySelector(".bk").focus({ preventScroll: true });
+  };
+  /* the chapter's light under the pointer, once a state is open */
+  const light = (e) => {
+    if (!prj || sel < 0 || e.target.closest(".sw,input,label,h2")) return -1;
+    let d = 20,
+      k = -1;
+    CH.forEach((c, i) => {
+      if (c.far || c.s != sel) return;
+      const q = prj(c.x, c.y),
+        z = Math.hypot(q[0] - e.clientX, q[1] - e.clientY);
+      if (z < d) {
+        d = z;
+        k = i;
+      }
+    });
+    return k;
+  };
   const pick = (k) => {
+    at = -1;
     const s = C[k],
       t = s.t;
     $("q").value = "";
@@ -1804,7 +1893,7 @@ float tw=.8+.2*sin(time*(1.+h*2.)+h2*30.);float fog=clamp(1.15-(3.4-p.z-2.3)*.32
     upd();
     hov(-1);
     open(
-      `<div class="hdr"><h3>${s.n}<small>${nch(s)}</small></h3><img src="${pic(s)}" alt=""></div><div class="ct"><a href="tel:${t[1]}">${ic('<path d="M6.5 3.5h3l1.5 4.2-2 1.5a12 12 0 0 0 5.800 5.800l1.500-2 4.200 1.500v3a2 2 0 0 1-2.200 2A17 17 0 0 1 4.500 5.700a2 2 0 0 1 2-2.200z"/>')}${E(t[0])}</a><a href="mailto:${t[2]}">${ic('<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.500 6.200L20.500 7"/>')}${E(t[2])}</a>${t[3] ? `<p>${ic('<path d="M12 21.500s7-6.200 7-11.700a7 7 0 0 0-14 0c0 5.500 7 11.700 7 11.700z"/><circle cx="12" cy="9.800" r="2.600"/>')}<span>${E(t[3])}</span></p>` : ""}</div>` +
+      `<div class="hdr"><h3>${s.n}<small>${nch(s)}</small></h3><img src="${pic(s)}" alt=""></div><div class="ct"><a href="tel:${t[1]}">${ic(TEL)}${E(t[0])}</a><a href="mailto:${t[2]}">${ic(MAIL)}${E(t[2])}</a>${t[3] ? `<p>${ic(PIN)}<span>${E(t[3])}</span></p>` : ""}</div>` +
         list(s.c),
     );
   };
@@ -1840,8 +1929,16 @@ float tw=.8+.2*sin(time*(1.+h*2.)+h2*30.);float fog=clamp(1.15-(3.4-p.z-2.3)*.32
     "pointermove",
     (e) => {
       if (e.pointerType == "touch" || e.target.closest(".chips")) return;
-      const k = find(e);
-      sec.classList.toggle("pt", k >= 0);
+      const k = find(e),
+        l = light(e);
+      sec.classList.toggle("pt", k >= 0 || l >= 0);
+      if (sel >= 0 && !e.target.closest(".sw")) {
+        const c = l >= 0 ? l : at;
+        if (c != city) {
+          city = c;
+          kick();
+        }
+      }
       if (k != hs) hov(k);
     },
     { passive: true },
@@ -1849,7 +1946,12 @@ float tw=.8+.2*sin(time*(1.+h*2.)+h2*30.);float fog=clamp(1.15-(3.4-p.z-2.3)*.32
   sec.addEventListener("pointerleave", () => hov(-1));
   sec.addEventListener("click", (e) => {
     const k = find(e);
-    if (k >= 0) pick(k);
+    if (k >= 0) return pick(k);
+    const l = light(e);
+    if (l >= 0) {
+      const c = CH[l];
+      town(C[c.s].c.find((x) => x[0] == c.n)[1]);
+    }
   });
   $("chips").addEventListener("pointerover", (e) => {
     const b = e.target.closest("button");
@@ -1862,7 +1964,7 @@ float tw=.8+.2*sin(time*(1.+h*2.)+h2*30.);float fog=clamp(1.15-(3.4-p.z-2.3)*.32
   $("chips").addEventListener("focusout", () => hov(-1));
   const back = () => {
     const k = sel;
-    sel = city = -1;
+    sel = city = at = -1;
     mark(-1);
     $("q").value = "";
     open("");
@@ -1880,12 +1982,21 @@ float tw=.8+.2*sin(time*(1.+h*2.)+h2*30.);float fog=clamp(1.15-(3.4-p.z-2.3)*.32
     }
   };
   $("res").onclick = (e) => {
-    if (e.target.closest(".bk")) back();
+    const b = e.target.closest(".bk"),
+      a = e.target.closest("[data-c]");
+    if (b?.dataset.s) {
+      pick(+b.dataset.s);
+      $("res").querySelector(".bk").focus({ preventScroll: true });
+    } else if (b) back();
+    else if (a && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
+      e.preventDefault();
+      town(new URL(a.href).pathname);
+    }
   };
   $("q").oninput = (e) => {
     const v = e.target.value.trim().toLowerCase();
     mark(-1);
-    sel = city = -1;
+    sel = city = at = -1;
     if (!v) {
       open("");
       return upd();
@@ -1913,7 +2024,7 @@ float tw=.8+.2*sin(time*(1.+h*2.)+h2*30.);float fog=clamp(1.15-(3.4-p.z-2.3)*.32
   };
   $("res").onmouseleave = () => {
     if (sel >= 0) {
-      city = -1;
+      city = at;
       kick();
     }
   };
@@ -1932,6 +2043,10 @@ float tw=.8+.2*sin(time*(1.+h*2.)+h2*30.);float fog=clamp(1.15-(3.4-p.z-2.3)*.32
     },
     "-5% 0px",
   );
+  if (!calm) {
+    $("path").classList.add("an");
+    near($("path"), () => $("path").classList.add("in"), "-18% 0px");
+  }
   /* ---------- events ---------- */
   const flow = $("flow"),
     fb = [...flow.children],
