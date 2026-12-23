@@ -1,0 +1,51 @@
+{
+  /* The shared Zikra dataLayer vocabulary. One delegated listener for the
+     whole site instead of per-element wiring, so every forked site gets
+     phone_click and cta_<name> without a page having to wire anything up.
+     Inline rather than a bundled module so a zero-JS page stays a
+     zero-request page and clicks are caught as soon as the markup exists.
+     Not gated on SITE.gtmId: the dataLayer is just an array until something
+     reads it, and the gateway can inject a container this page never
+     declared.
+
+     It pushes to dataLayer and never calls window.gtag() — under a GTM-only
+     setup window.gtag is undefined and the call vanishes silently. The
+     { event, ...params } shape is what a GTM Custom Event trigger reads.
+
+     The rationale lives out here because an is:inline script ships to the
+     browser verbatim, comments and all. */
+}
+<script is:inline>
+  (function () {
+    const trackEvent = (name, params) => {
+      try {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push(Object.assign({ event: name }, params));
+      } catch {
+        /* analytics must never break the page */
+      }
+    };
+
+    document.addEventListener("click", (event) => {
+      const target = event.target instanceof Element ? event.target : null;
+      if (!target) return;
+
+      const phone = target.closest('a[href^="tel:"]');
+      if (phone) {
+        trackEvent("phone_click", {
+          link_url: phone.getAttribute("href") || "",
+        });
+      }
+
+      // data-cta="request_quote" fires cta_request_quote. A blank
+      // data-cta would push the meaningless name "cta_", so skip it.
+      const cta = target.closest("[data-cta]");
+      const name = cta?.dataset.cta?.trim();
+      if (cta && name) {
+        trackEvent("cta_" + name, {
+          link_url: cta.getAttribute("href") || "",
+        });
+      }
+    });
+  })();
+</script>

@@ -9,3 +9,6 @@ worker-configuration.d.ts
 # Project skills are documentation/vendor inputs for agents, not app source.
 .agents/skills/
 .claude/skills/
+
+# Reformatting would add spaces between inline elements and change the design.
+src/components/rifah/home.html
