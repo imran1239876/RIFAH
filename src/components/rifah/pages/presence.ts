@@ -24,9 +24,9 @@ export function presence(): Page {
     )
     .join("");
   const panels = p.states
-    .map((s) => {
+    .map((s, i) => {
       const chapters = [...new Set(s.chapters)];
-      return `<article role="tabpanel" id="${s.slug}" aria-labelledby="t-${s.slug}"><div class="si"><img src="/rifah/s_${s.slug.replace("-", "_")}.webp" alt="${esc(s.name)}" width="416" height="263" loading="lazy"><dl><div><dt>${ICON.phone}<span>Phone</span></dt><dd>${s.phone.map((x) => `<a href="tel:${dial(x)}">${esc(x)}</a>`).join(", ")}</dd></div><div><dt>${ICON.mail}<span>Email Id</span></dt><dd><a href="mailto:${esc(s.email)}">${esc(s.email)}</a></dd></div><div><dt>${ICON.pin}<span>Address</span></dt><dd>${esc(s.address)}</dd></div></dl></div><div class="sd"><h3>${esc(s.name)}</h3><p class="cn">${chapters.length} ${chapters.length === 1 ? "chapter" : "chapters"}</p><ul class="chs" tabindex="0" aria-label="Chapters in ${esc(s.name)}">${chapters.map((c) => `<li>${esc(c)}</li>`).join("")}</ul></div></article>`;
+      return `<article role="tabpanel"${i ? "" : ' class="on"'} id="${s.slug}" aria-labelledby="t-${s.slug}"><div class="si"><img src="/rifah/s_${s.slug.replace("-", "_")}.webp" alt="${esc(s.name)}" width="416" height="263" loading="lazy"><dl><div><dt>${ICON.phone}<span>Phone</span></dt><dd>${s.phone.map((x) => `<a href="tel:${dial(x)}">${esc(x)}</a>`).join(", ")}</dd></div><div><dt>${ICON.mail}<span>Email Id</span></dt><dd><a href="mailto:${esc(s.email)}">${esc(s.email)}</a></dd></div><div><dt>${ICON.pin}<span>Address</span></dt><dd>${esc(s.address)}</dd></div></dl></div><div class="sd"><h3>${esc(s.name)}</h3><p class="cn">${chapters.length} ${chapters.length === 1 ? "chapter" : "chapters"}</p><ul class="chs" tabindex="0" aria-label="Chapters in ${esc(s.name)}">${chapters.map((c) => `<li>${esc(c)}</li>`).join("")}</ul></div></article>`;
     })
     .join("");
   return {
