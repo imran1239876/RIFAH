@@ -37,12 +37,10 @@ export function header(current = "/"): string {
   const home = path === "/";
   const link = (href: string, label: string, extra = "") =>
     `<a href="${href}"${href === path ? ' aria-current="page"' : ""}${extra}>${label}</a>`;
-  const section = (id: string, label: string) =>
-    link(`${home ? "" : "/"}#${id}`, label);
   const group = (items: [string, string][]) => {
     const on = items.some(([href]) => href === path) ? ' class="on"' : "";
     const [first, ...rest] = items as [[string, string], ...[string, string][]];
     return `<div class="dd">${link(first[0], first[1] + CARET, on)}<div class="dm"><div>${rest.map(([href, label]) => link(href, label)).join("")}</div></div></div>`;
   };
-  return `<header class="top"><a href="${home ? "#top" : "/"}"><img src="/rifah/logo.png" alt="RIFAH Chamber of Commerce and Industry" width="181" height="60"></a><nav id="n" aria-label="Main">${group(ABOUT)}${group(LEADERSHIP)}${link("/states", "Our Presence", path === "/states" ? ' class="on"' : "")}${group(EVENTS)}${link("/testimonials", "Stories", path === "/testimonials" ? ' class="on"' : "")}${group(SERVICES)}${section("blogs", "Blogs")}<a href="https://rifah.org/user/login">Sign In</a></nav><a class="b" href="${home ? "#plans" : "/membership-plans"}">Get Membership</a><button id="m" aria-expanded="false" aria-controls="n">Menu</button></header>`;
+  return `<header class="top"><a href="${home ? "#top" : "/"}"><img src="/rifah/logo.png" alt="RIFAH Chamber of Commerce and Industry" width="181" height="60"></a><nav id="n" aria-label="Main">${group(ABOUT)}${group(LEADERSHIP)}${link("/states", "Our Presence", path === "/states" ? ' class="on"' : "")}${group(EVENTS)}${link("/testimonials", "Stories", path === "/testimonials" ? ' class="on"' : "")}${group(SERVICES)}${link("/blog", "Blogs", path.startsWith("/blog") ? ' class="on"' : "")}<a href="https://rifah.org/user/login">Sign In</a></nav><a class="b" href="${home ? "#plans" : "/membership-plans"}">Get Membership</a><button id="m" aria-expanded="false" aria-controls="n">Menu</button></header>`;
 }

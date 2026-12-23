@@ -1,0 +1,280 @@
+/* RIFAH blogs. Loaded after rifah-pages.css on the blog pages only. */
+
+/* the opening of the list: a pile of covers and the title of the front one */
+.pile {
+  position: relative;
+  aspect-ratio: 1.6;
+  max-width: calc((100svh - 260px) * 1.6);
+  margin: 64px auto 0;
+  perspective: 1500px;
+}
+.pile a {
+  position: absolute;
+  inset: 0;
+  z-index: calc(9 - var(--i));
+  border-radius: 22px;
+  overflow: hidden;
+  background: #16305f;
+  box-shadow: 0 40px 60px -34px #000;
+  transform: translate3d(0, calc(var(--i) * -30px), calc(var(--i) * -110px))
+    rotateY(-9deg) rotateX(3deg);
+  filter: brightness(calc(1 - var(--i) * 0.15));
+  transition:
+    transform 0.9s var(--e),
+    filter 0.9s;
+}
+.pile .away {
+  z-index: 10;
+  transform: translate3d(38%, 6%, 120px) rotateY(-26deg) rotateZ(5deg);
+  opacity: 0;
+  transition:
+    transform 0.45s ease-in,
+    opacity 0.45s ease-in;
+}
+.pile img,
+.cv img,
+.bls img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.pile-text {
+  display: grid;
+}
+.pile-text > div {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  opacity: 0;
+  translate: 0 14px;
+}
+.pile-text .on {
+  visibility: visible;
+  opacity: 1;
+  translate: 0;
+  transition:
+    opacity 0.5s 0.25s,
+    translate 0.7s 0.25s var(--e);
+}
+.pile-text .su {
+  max-width: 26em;
+  color: #fff;
+  text-wrap: pretty;
+}
+.dy {
+  margin-top: 8px;
+  font-size: 15px;
+  color: var(--mut);
+}
+.sh .dy {
+  margin-top: 12px;
+  color: #a9c2e6;
+}
+
+/* the articles */
+.bll {
+  padding-block: clamp(56px, 9svh, 100px);
+  background: linear-gradient(180deg, #fff, #eaf4ff);
+}
+.bls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(40px, 7svh, 64px) clamp(24px, 3vw, 44px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bls a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 18px;
+}
+.bls i {
+  display: block;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #dfeaf7;
+  box-shadow: 0 26px 40px -30px #0a1836;
+  transition:
+    transform 0.3s var(--e),
+    box-shadow 0.3s;
+}
+.bls a:hover i {
+  box-shadow: 0 34px 46px -26px #0a1836;
+}
+.bls h3 {
+  margin-top: 20px;
+  font-size: clamp(17px, 1.4vw, 19px);
+  font-weight: 500;
+  line-height: 1.45;
+  text-wrap: pretty;
+  transition: color 0.2s;
+}
+.bls a:hover h3 {
+  color: var(--red);
+}
+.bh {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 24px;
+  margin-bottom: 32px;
+}
+.bh .go {
+  margin: 0;
+}
+
+/* one article */
+.sh:has(.cv) {
+  min-height: min(100svh, 760px);
+}
+.sh:has(.cv) h1 {
+  max-width: none;
+  font-size: clamp(27px, 2.7vw, 40px);
+  line-height: 1.25;
+  text-wrap: pretty;
+}
+.sh:has(.cv) .su {
+  font-size: clamp(16px, 1.3vw, 18px);
+}
+.sh:has(.cv) [aria-current] {
+  display: none;
+}
+.sh:has(.cv) .cr i:last-of-type {
+  display: none;
+}
+.cv {
+  display: block;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #16305f;
+  box-shadow: 0 50px 70px -40px #000;
+  transition: transform 0.3s var(--e);
+}
+.art {
+  padding: clamp(52px, 9svh, 92px) max(var(--g), (100% - 740px) / 2)
+    clamp(8px, 2svh, 24px);
+  background: #fff;
+  font-size: 17px;
+  line-height: 1.8;
+  color: #26344f;
+  overflow-wrap: break-word;
+}
+.art > * + * {
+  margin-top: 1.15em;
+}
+.art h2 {
+  margin-top: 1.9em;
+  font-size: clamp(21px, 1.8vw, 25px);
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.art > h2:first-child {
+  margin-top: 0;
+}
+.art h2 + * {
+  margin-top: 0.7em;
+}
+.art strong {
+  font-weight: 500;
+  color: var(--ink);
+}
+.art blockquote {
+  margin-inline: 0;
+  font-size: clamp(18px, 1.6vw, 21px);
+  line-height: 1.6;
+  color: var(--blue);
+}
+.art ol {
+  padding-left: 1.4em;
+}
+.art li + li {
+  margin-top: 0.7em;
+}
+.art li::marker {
+  font-weight: 500;
+  color: var(--red);
+}
+.art figure {
+  margin: 2.2em 0;
+}
+.art figure img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 78svh;
+  margin-inline: auto;
+  border-radius: 20px;
+}
+.art figcaption {
+  margin-top: 12px;
+  font-size: 15px;
+  text-align: center;
+  color: var(--mut);
+}
+.art .wh {
+  margin-top: 2.2em;
+  font-weight: 500;
+  color: var(--red);
+}
+.art .wh + p {
+  margin-top: 0.25em;
+}
+.art .ak {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+/* how far the reader has come */
+.rd {
+  display: none;
+}
+@supports (animation-timeline: scroll()) {
+  .rd {
+    display: block;
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 60;
+    height: 3px;
+    background: var(--red);
+    transform-origin: 0 0;
+    animation: read linear both;
+    animation-timeline: scroll();
+  }
+}
+@keyframes read {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (max-width: 999px) {
+  .pile {
+    width: 100%;
+    max-width: 620px;
+    margin-top: 72px;
+  }
+  .pile a {
+    transform: translate3d(0, calc(var(--i) * -18px), calc(var(--i) * -90px));
+  }
+  .bls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .bls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .art {
+    font-size: 16.5px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pile a,
+  .pile-text .on {
+    transition: none;
+  }
+}

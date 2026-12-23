@@ -1,0 +1,11 @@
+---
+import RifahPage from "@/components/rifah/RifahPage.astro";
+import { articles, blog } from "@/components/rifah/pages/blog.ts";
+import "@/styles/rifah-blog.css";
+
+export function getStaticPaths() {
+  return articles.map((a) => ({ params: { slug: a.slug } }));
+}
+---
+
+<RifahPage {...blog(Astro.params.slug)} />

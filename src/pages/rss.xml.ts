@@ -1,6 +1,6 @@
 import rss from "@astrojs/rss";
 import type { APIContext } from "astro";
-import { getCollection } from "astro:content";
+import { articles, summary, url } from "@/components/rifah/pages/blog.ts";
 import { SITE } from "@/config";
 
 // Derived entirely from build-time content — emit a static file served from
@@ -8,19 +8,15 @@ import { SITE } from "@/config";
 export const prerender = true;
 
 export async function GET(context: APIContext) {
-  const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
-    (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
-  );
-
   return rss({
     title: `${SITE.name} Blog`,
     description: SITE.description,
     site: context.site!,
-    items: posts.map((post) => ({
-      title: post.data.title,
-      description: post.data.description,
-      pubDate: post.data.pubDate,
-      link: `/blog/${post.id}`,
+    items: articles.map((a) => ({
+      title: a.title,
+      description: summary(a),
+      pubDate: new Date(a.date),
+      link: url(a),
     })),
   });
 }
