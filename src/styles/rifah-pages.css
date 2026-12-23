@@ -597,9 +597,13 @@
   background: #fff;
   box-shadow: 0 24px 50px -22px #0a183699;
 }
+.lead4 span {
+  white-space: pre;
+}
 .lead4 a {
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   min-height: 52px;
   padding: 0 clamp(18px, 2.2vw, 34px);
   border-radius: 40px;
@@ -1499,26 +1503,26 @@
   .mid .lead + .lead {
     margin-top: 6px;
   }
-  /* the groups in one row that swipes sideways */
+  /* every group in view, nothing to swipe */
   .lead4 {
     margin-block: 0;
     padding-inline: 0;
   }
   .lead4 div {
+    flex-wrap: wrap;
     width: auto;
-    gap: 8px;
+    gap: 7px;
     padding: 6px var(--g) 12px;
-    overflow-x: auto;
-    scrollbar-width: none;
     border-radius: 0;
     background: none;
     box-shadow: none;
   }
   .lead4 a {
-    flex: none;
+    position: relative;
+    flex: 1 1 auto;
     min-height: 46px;
-    padding: 0 18px;
-    font-size: 14.5px;
+    padding: 0 7px;
+    font-size: 13px;
     white-space: nowrap;
     background: #fff;
     box-shadow: inset 0 0 0 1px #c3d6ee;

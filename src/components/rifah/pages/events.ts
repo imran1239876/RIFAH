@@ -65,7 +65,7 @@ const TABS: [string, string][] = [
   ["/events/events-calendar", "Calendar Events"],
 ];
 const tabs = (path: string) =>
-  `<nav class="lead4 w" aria-label="Events"><div>${TABS.map(([href, label]) => `<a href="${href}"${href === path ? ' aria-current="page"' : ""}>${label}</a>`).join("")}</div></nav>`;
+  `<nav class="lead4 w" aria-label="Events"><div>${TABS.map(([href, label]) => `<a href="${href}"${href === path ? ' aria-current="page"' : ""}>${label.replace(" Events", "<span> Events</span>")}</a>`).join("")}</div></nav>`;
 
 const nextUp = () =>
   upcoming
@@ -85,7 +85,7 @@ export function eventsIndex(): Page {
 ${tabs("/events")}
 <section class="evs w" data-next>${nextUp()}</section>
 <section class="evs w"><div class="eh"><h2>Upcoming Events</h2><a href="/events/upcoming-events">View All ${ICON.arrow}</a></div><ul class="vgs" data-soon="3">${upcoming.map(card).join("")}</ul></section>
-<section class="evs w"><div class="eh"><h2>Past Events</h2><a href="/events/past-events">View All ${ICON.arrow}</a></div><ul class="vgs">${past
+<section class="evs w"><div class="eh"><h2>Past Events</h2><a href="/events/past-events">View All ${ICON.arrow}</a></div><ul class="vgs two">${past
       .filter((e) => e.img)
       .slice(0, 6)
       .map(card)

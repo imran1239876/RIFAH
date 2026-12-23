@@ -431,14 +431,6 @@ all(".lt").forEach((cv) => {
   }).observe(cv);
 });
 
-/* ---------- the row of groups: show the open one ---------- */
-all(".lead4 [aria-current]").forEach((a) => {
-  const row = a.parentElement,
-    r = row.getBoundingClientRect(),
-    q = a.getBoundingClientRect();
-  row.scrollLeft += q.left + q.width / 2 - r.left - r.width / 2;
-});
-
 /* ---------- states ---------- */
 const tabs = all('.stl [role="tab"]');
 if (tabs.length) {

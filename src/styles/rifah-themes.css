@@ -398,7 +398,7 @@
 
 /* phones: the opening runs into the page without a line across it */
 @media (max-width: 720px) {
-  :root[data-theme] body .lead4 + section,
+  :root[data-theme] body .lead4 ~ section,
   :root[data-theme] body .lead4 div,
   :root[data-theme] body .sh.mid {
     background: none;
