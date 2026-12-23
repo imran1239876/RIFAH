@@ -1259,6 +1259,7 @@
   }
   .pc p {
     font-size: 11.5px;
+    margin-inline: -5px;
   }
   .t3 {
     gap: 10px;
