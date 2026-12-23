@@ -1,0 +1,318 @@
+/* RIFAH stories. Loaded after rifah-pages.css on the stories page only. */
+
+/* the moving wall of members */
+.fwl {
+  height: 100svh;
+  margin: -104px calc(var(--g) * -0.6) -48px 0;
+  padding-right: calc(var(--g) * 0.6);
+  overflow-x: visible;
+  overflow-y: clip;
+  perspective: 1400px;
+  mask-image: linear-gradient(transparent, #000 16%, #000 84%, transparent);
+}
+.fwl > div {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  height: 100%;
+  transform: rotateY(-16deg) rotateX(5deg) scale(1.04);
+}
+.fwl > div > div {
+  align-self: start;
+  animation: climb 70s linear infinite;
+}
+.fwl > div > div:nth-child(2) {
+  animation-direction: reverse;
+  animation-duration: 84s;
+}
+.fwl > div > div:nth-child(3) {
+  animation-duration: 96s;
+}
+.fwl:hover > div > div {
+  animation-play-state: paused;
+}
+.fwl a {
+  position: relative;
+  display: block;
+  margin-bottom: 18px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #16305f;
+  box-shadow: 0 24px 40px -24px #000;
+}
+.fwl img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: scale 0.6s var(--e);
+}
+.fwl b {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 26px 12px 11px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: center;
+  color: #fff;
+  background: linear-gradient(transparent, #050c22e6 55%);
+  opacity: 0;
+  translate: 0 10px;
+  transition: 0.3s var(--e);
+}
+.fwl a:hover b {
+  opacity: 1;
+  translate: 0 0;
+}
+.fwl a:hover img {
+  scale: 1.05;
+}
+@keyframes climb {
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+/* three large stories */
+.sfs {
+  padding-block: 84px 30px;
+  background: linear-gradient(180deg, #fff, #eaf4ff);
+}
+.sft {
+  display: grid;
+  grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr);
+  gap: clamp(36px, 6vw, 96px);
+  align-items: center;
+  padding-bottom: 84px;
+  scroll-margin-top: 100px;
+}
+.sft:nth-of-type(even) {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.62fr);
+}
+.sft:nth-of-type(even) > i {
+  order: 1;
+}
+.sft > i {
+  position: relative;
+  display: block;
+  justify-self: center;
+  width: min(100%, 60svh, 420px);
+  min-width: min(100%, 290px);
+  transition: transform 0.35s ease-out;
+}
+.sft > i::before {
+  content: "";
+  position: absolute;
+  inset: 26px -22px -22px 26px;
+  border-radius: 28px;
+  background: linear-gradient(150deg, var(--blue), #0a1836);
+}
+.sft:nth-of-type(even) > i::before {
+  inset: 26px 26px -22px -22px;
+  background: linear-gradient(210deg, #e52a2f, #8f0d12);
+}
+.sft img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 28px;
+}
+.stq blockquote,
+.sft blockquote {
+  margin: 0;
+}
+.sft blockquote::before {
+  content: "“";
+  display: block;
+  height: 46px;
+  font-size: 110px;
+  line-height: 1;
+  color: var(--amber);
+}
+.sft blockquote p {
+  font-size: 17px;
+  line-height: 1.7;
+}
+.sft blockquote p + p {
+  margin-top: 10px;
+}
+.sft h3 {
+  margin-top: 24px;
+  font-size: 22px;
+}
+.fm {
+  margin-top: 2px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--red);
+}
+
+/* everyone else: the photo beside that member's own words */
+.stq {
+  padding-block: 64px 96px;
+  background: #fff;
+}
+.stq ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 58px clamp(40px, 5vw, 80px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.stq li {
+  display: grid;
+  grid-template-columns: clamp(150px, 15vw, 200px) minmax(0, 1fr);
+  gap: 26px;
+  align-items: start;
+  scroll-margin-top: 110px;
+}
+.stq li[hidden] {
+  display: none;
+}
+.stq li:focus {
+  outline: 0;
+}
+.stq i {
+  display: block;
+  aspect-ratio: 0.8;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #dfeaf7;
+  box-shadow: 0 26px 36px -26px #0a1836;
+}
+.stq img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale 0.8s var(--e);
+}
+.stq li:hover img {
+  scale: 1.05;
+}
+.stq i span {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  font-style: normal;
+  font-size: 44px;
+  font-weight: 500;
+  color: #fff;
+  background: radial-gradient(90% 90% at 50% 110%, #1c5fd0, #0a1836);
+}
+.stq h3 {
+  font-size: 19px;
+  line-height: 1.35;
+}
+.stq blockquote {
+  margin-top: 12px;
+}
+.stq blockquote p {
+  font-size: 15.5px;
+  line-height: 1.65;
+}
+.stq blockquote p + p {
+  margin-top: 8px;
+}
+.stq blockquote.cut {
+  max-height: calc(15.5px * 1.65 * 6);
+  overflow: hidden;
+  mask-image: linear-gradient(#000 62%, transparent);
+}
+.stq li button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--blue);
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.stq li button:hover {
+  color: var(--red);
+}
+#sm {
+  display: flex;
+  margin: 60px auto 0;
+}
+#sm[hidden] {
+  display: none;
+}
+:target > i {
+  outline: 3px solid var(--amber);
+  outline-offset: 5px;
+}
+
+@media (min-width: 1000px) and (max-height: 780px) {
+  .fwl {
+    margin-block: -82px -24px;
+  }
+  .sft blockquote p {
+    font-size: 16px;
+    line-height: 1.62;
+  }
+}
+@media (max-width: 1100px) {
+  .stq ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 999px) {
+  .fwl {
+    height: 52svh;
+    margin: 0 0 -40px;
+    padding-right: 0;
+  }
+}
+@media (max-width: 720px) {
+  .sft,
+  .sft:nth-of-type(even) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 52px;
+    padding-bottom: 64px;
+  }
+  .sft:nth-of-type(even) > i {
+    order: 0;
+  }
+  .sft > i {
+    width: 74%;
+  }
+  .sfs {
+    padding-block: 56px 10px;
+  }
+  .stq li {
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 14px 18px;
+  }
+  .stq i {
+    border-radius: 16px;
+  }
+  .stq li > div {
+    display: contents;
+  }
+  .stq h3 {
+    align-self: end;
+    font-size: 18px;
+  }
+  .stq i {
+    grid-row: 1 / 3;
+  }
+  .stq blockquote,
+  .stq li button {
+    grid-column: 1 / -1;
+    margin-top: 0;
+    text-align: left;
+  }
+  .stq li button {
+    margin-top: -10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fwl > div > div {
+    animation: none;
+  }
+}
