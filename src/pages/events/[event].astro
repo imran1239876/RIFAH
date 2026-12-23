@@ -1,0 +1,14 @@
+---
+import RifahPage from "@/components/rifah/RifahPage.astro";
+import { event, events } from "@/components/rifah/pages/events.ts";
+import "@/styles/rifah-events.css";
+
+export function getStaticPaths() {
+  return events.map((e) => ({ params: { event: e.slug } }));
+}
+---
+
+<RifahPage {...event(Astro.params.event)} />
+<script>
+  import "@/scripts/rifah-events.js";
+</script>
