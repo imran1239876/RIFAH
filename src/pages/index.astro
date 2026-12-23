@@ -16,6 +16,13 @@ import home from "@/components/rifah/home.html?raw";
     href="/rifah/faces.webp"
     media="(min-width: 821px)"
   />
+  <link
+    slot="head"
+    rel="preload"
+    as="image"
+    href="/rifah/faces-s.webp"
+    media="(max-width: 820px)"
+  />
   <Fragment set:html={home} />
   <script>
     import "@/scripts/rifah-home.js";
