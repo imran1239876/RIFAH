@@ -1,0 +1,396 @@
+/* The light and the dark version of the site. RifahLayout sets data-theme on
+   <html> before the page is drawn: the visitor's own choice, or else what their
+   device uses. The other style files hold the shared design; this file only
+   changes colours, so a new section needs its colours for both versions here. */
+
+/* ---------- dark: the light sections turn navy ---------- */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #e9f1fd;
+  --mut: #a9bdda;
+  --day: #0b1a3c;
+  --blue: #8ecbff;
+  --red: #ff827b;
+  --card: #10224a;
+  --chip: #1a3266;
+  --line: #ffffff24;
+
+  /* these stay dark text on a light or gold ground */
+  & ::selection,
+  & .b.l,
+  & .pan input,
+  & .chips [aria-pressed="true"],
+  & .sn {
+    color: #0a1836;
+  }
+  & .top,
+  & .mb {
+    background: #07112b;
+    box-shadow: 0 1px 0 #ffffff1c;
+  }
+  & .top nav > a.in {
+    border-color: #ffffff2e;
+  }
+  & .top nav:not(.open) .dm > div {
+    background: var(--card);
+    box-shadow:
+      0 0 0 1px #ffffff1c,
+      0 26px 50px -20px #000;
+  }
+  & .top nav:not(.open) .dm a:hover {
+    background: var(--chip);
+  }
+  & .r,
+  & .ar .r {
+    background: var(--chip);
+  }
+  & .r:hover,
+  & .ar .r:hover {
+    background: #fff;
+    color: #0a1836;
+  }
+
+  /* homepage */
+  & .ev {
+    background: linear-gradient(180deg, #0a2a6b, #0b2558 45%, #071433);
+  }
+  & .sto,
+  & .why {
+    background: linear-gradient(180deg, #071433, #0a1d47);
+  }
+  & .srv,
+  & .blo {
+    background: linear-gradient(180deg, #0a1d47, #071433);
+  }
+  & .days button,
+  & .t,
+  & .srv a,
+  & #who,
+  & #sc {
+    background: var(--card);
+  }
+  & .days i {
+    background: var(--chip);
+  }
+  & .days i small {
+    background: #c4161c;
+  }
+  & .days [aria-current="true"] {
+    background: #fff;
+    color: #0a1836;
+  }
+  & .days [aria-current="true"] i {
+    background: #dcecff;
+    color: #0a1836;
+  }
+  & .days [aria-current="true"] span small {
+    color: #465672;
+  }
+  & .ws article,
+  & .bg2 a {
+    border-color: var(--line);
+  }
+  & .wp,
+  & dialog .ph {
+    background: var(--day);
+  }
+  & dialog,
+  & dialog .nv {
+    background: var(--card);
+  }
+
+  /* inside pages */
+  & :is(.duo, .ppl, .one, .sts, .sfs, .bll) {
+    background: linear-gradient(180deg, #071433, #0a1d47);
+  }
+  & :is(.hlp, .rcb, .oth, .qa) {
+    background: linear-gradient(180deg, #0a1d47, #071433);
+  }
+  & :is(.evs, .evb, .stq, .rdg) {
+    background: #071433;
+  }
+  & :is(.ring figure, .im, .crew i, .ap, .stq i, .bls i) {
+    background: var(--chip);
+  }
+  &
+    :is(
+      .h3 article,
+      .lead4 div,
+      .oth a,
+      .stp article,
+      .qt button,
+      .ans,
+      .qn,
+      .qa summary,
+      .toc,
+      .toc summary
+    ) {
+    background: var(--card);
+  }
+  & .stp article {
+    box-shadow: none;
+  }
+  &
+    :is(
+      .lead4 a:hover,
+      .stl button,
+      .chs li,
+      .qt small,
+      .qt button:hover,
+      .qa summary:hover,
+      .qa summary i,
+      .pf button,
+      .ch button,
+      .cd button
+    ) {
+    background: var(--chip);
+  }
+  & :is(.stl, .pf, .ch, .cd) button:hover {
+    background: #264482;
+  }
+  & .lead4 a[aria-current],
+  & .pf button[aria-pressed="true"],
+  & .cd button[aria-pressed="true"] {
+    background: #c4161c;
+    color: #fff;
+  }
+  & .stl button[aria-selected="true"],
+  & .qt button[aria-pressed="true"] {
+    background: #fff;
+    color: #0a1836;
+  }
+  & .qt button[aria-pressed="true"] small {
+    color: #0a1836;
+    background: #dcecff;
+  }
+  & .qa details[open] summary {
+    background: linear-gradient(180deg, #d9262b, #b01016);
+  }
+  & .qa details[open] summary i {
+    background: #ffffff30;
+  }
+  & .qs input,
+  & .pf input {
+    background: var(--card);
+    border-color: #4a69a3;
+  }
+  & .pf input::placeholder {
+    color: var(--mut);
+  }
+  & .qd b {
+    background: #ffffff14;
+  }
+  & .qd b + b {
+    background: #ffffff0a;
+  }
+  & .rws a,
+  & .rws li:last-child a,
+  & .mini a,
+  & .rcg li,
+  & .toc ol {
+    border-color: var(--line);
+  }
+  & .rws a:hover {
+    background: var(--card);
+  }
+  & .cd > * {
+    background: #0b1a3c;
+    color: var(--mut);
+  }
+  & .cd button {
+    color: #fff;
+  }
+  & .art {
+    color: #d3dff2;
+  }
+}
+
+/* ---------- light: the navy sections turn to daylight ---------- */
+:root[data-theme="light"] {
+  background: #f3f9ff;
+  scrollbar-color: #8fb0d8 #f3f9ff;
+
+  & .bg {
+    background:
+      radial-gradient(90% 60% at 70% 110%, #bcdcff 0, #bcdcff00 70%),
+      radial-gradient(60% 50% at 12% -5%, #d6eaff 0, #d6eaff00 70%), #f3f9ff;
+  }
+  & :is(.hero, .num, .map, .stp, .ev h2, .pl, .cards, .end, .sh, .tea, .pls),
+  & .ev .hd .va,
+  & #bn,
+  & .tea .crew h3 {
+    color: var(--ink);
+  }
+  & .fan .m1 {
+    color: #101828;
+  }
+  & :is(.hero .lead, .sh .lead, .tri dt, .path p, .cr, .sh .dy, .fct dt),
+  & .tea .crew p {
+    color: var(--mut);
+  }
+  & .cr a:hover,
+  & .su,
+  & .pile-text .su,
+  & .path a {
+    color: var(--red);
+  }
+  & .b.l {
+    box-shadow:
+      inset 0 0 0 1px #a9c3e2,
+      0 12px 26px -16px #0a183680;
+  }
+
+  /* homepage */
+  & .tri,
+  & .tri div + div {
+    border-color: #0a183630;
+  }
+  & .pan input {
+    box-shadow:
+      inset 0 0 0 1px #a9c3e2,
+      0 0 0 5px #0d4fb31a;
+  }
+  & .chips button,
+  & .res .bk {
+    border-color: #8fb0d8;
+    background: #fff;
+    color: var(--ink);
+  }
+  & .chips button:not([aria-pressed="true"]):hover,
+  & .res .bk:hover {
+    background: #dcecff;
+  }
+  & .chips [aria-pressed="true"] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+  }
+  & .res svg {
+    color: var(--blue);
+  }
+  & .res h3 small,
+  & .ct p,
+  & .nxt span {
+    color: var(--mut);
+  }
+  & .res a:hover {
+    color: var(--red);
+  }
+  & .ct {
+    border-color: #0a183626;
+  }
+  & .nxt small,
+  & .m1 .yr {
+    color: #855000;
+  }
+  & #lab {
+    color: var(--ink);
+  }
+  & #lab span {
+    background: #ffffffeb;
+  }
+  & #lab span.st {
+    color: var(--ink);
+    background: none;
+    text-shadow:
+      0 0 3px #fff,
+      0 0 5px #fff,
+      0 0 9px #fff,
+      0 1px 2px #fff;
+  }
+  & #lab span.hot {
+    color: var(--red);
+  }
+  & #sc,
+  & #who {
+    box-shadow: 0 20px 44px -16px #0a183699;
+  }
+  & .stp {
+    background: linear-gradient(180deg, #f3f9ff00 0, #e6f2ff 14%, #d2e7ff);
+  }
+  & .stp article {
+    background: #fff;
+  }
+  & .sn {
+    box-shadow: 0 0 0 6px #e3f0ff;
+  }
+  & .ev {
+    background: linear-gradient(180deg, #d2e7ff, #b5d8ff 45%, var(--day));
+  }
+  & .flow button {
+    box-shadow: 0 34px 56px -28px #0a1836b0;
+  }
+  & .pl {
+    background:
+      radial-gradient(60% 46% at 82% 0, #ffb84d40 0, #ffb84d00 70%),
+      linear-gradient(180deg, #fff, #dcedff);
+  }
+  & .mc {
+    box-shadow:
+      0 30px 44px -26px #0a1836b0,
+      inset 0 0 0 1px #ffffffa0,
+      inset 0 2px 2px #fff;
+  }
+
+  /* inside pages */
+  & .sh.mid {
+    background-image: radial-gradient(
+      60% 90% at 50% 112%,
+      #8fc6ff88,
+      transparent 70%
+    );
+  }
+  & .tea {
+    background: linear-gradient(180deg, #b9d9ff, #e4f1ff 45%, #f3f9ff00);
+  }
+  & :is(.ring figure, .fwl a, .pile a, .cv, .po img) {
+    box-shadow: 0 34px 50px -30px #0a1836b0;
+  }
+
+  /* footer */
+  & footer {
+    background:
+      radial-gradient(70% 90% at 85% 0, #c3dfff 0, #c3dfff00 70%), #e3f0ff;
+    color: var(--mut);
+  }
+  & footer h3,
+  & footer a {
+    color: var(--ink);
+  }
+  & footer a:hover,
+  & .fl a:hover svg,
+  & .fq a:hover svg {
+    color: var(--red);
+  }
+  & .fl svg,
+  & .fq svg {
+    color: var(--blue);
+  }
+  & .fc {
+    background: #ffffffb3;
+    border-color: #0a18361f;
+  }
+  & .fa + .fa,
+  & .cp {
+    border-color: #0a18361f;
+  }
+  & .so a {
+    background: #fff;
+  }
+  & .so a:hover {
+    background: var(--c);
+    color: #fff;
+  }
+  &.nogl .hero {
+    background-image: url("/rifah/globe-light.webp");
+  }
+}
+
+/* the logo with white letters belongs to the dark version */
+.top img.dk,
+[data-theme="dark"] .top img:not(.dk) {
+  display: none;
+}
+[data-theme="dark"] .top img.dk {
+  display: block;
+}

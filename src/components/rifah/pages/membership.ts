@@ -4,7 +4,7 @@ import { ICON, brief, button, esc, hero, type Page } from "./parts.ts";
 const m = content.membership;
 
 const metal = (name: string) =>
-  `<div class="mc"><img src="/rifah/logo.png" alt="" width="181" height="60"><b>${name}<small>Membership</small></b></div>`;
+  `<div class="mc"><img src="/rifah/logo.webp" alt="" width="376" height="135"><b>${name}<small>Membership</small></b></div>`;
 
 /** The price for one year of a plan that is paid for several years at once. */
 const yearly = (p: { price: string; time: string }) =>

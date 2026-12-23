@@ -346,7 +346,8 @@ all(".lt").forEach((cv) => {
   };
   const draw = (t) => {
     c.clearRect(0, 0, W, H);
-    const s = t / 1000,
+    const light = document.documentElement.dataset.theme === "light",
+      s = t / 1000,
       grow = calm ? 1 : 1 - Math.pow(1 - Math.min(1, (t - born) / 1700), 4);
     /* a quiet floor of light under every opening */
     for (let j = 0; j < 13; j++) {
@@ -358,7 +359,9 @@ all(".lt").forEach((cv) => {
           px = W / 2 + ((i * 0.16 + ax * 0.08) / z) * W * 0.62,
           py = H * 0.7 + ((0.62 + y) / z) * H * 0.52;
         if (px < 0 || px > W || py > H) continue;
-        c.fillStyle = `rgba(76,176,255,${0.75 / z})`;
+        c.fillStyle = light
+          ? `rgba(13,79,179,${0.42 / z})`
+          : `rgba(76,176,255,${0.75 / z})`;
         c.fillRect(px, py, 3 / z + 0.6, 3 / z + 0.6);
       }
     }
@@ -390,7 +393,9 @@ all(".lt").forEach((cv) => {
           k = 3.2 / (3.2 - z2),
           r = (d[3] ? 3.4 : 2.8) * k * (small ? 0.75 : 1),
           o = Math.max(0.24, Math.min(1, 0.78 + z2 * 0.5)) * grow;
-        c.fillStyle = d[3] ? `rgba(255,184,77,${o})` : `rgba(120,200,255,${o})`;
+        c.fillStyle = d[3]
+          ? `rgba(${light ? "196,22,28" : "255,184,77"},${o})`
+          : `rgba(${light ? "30,105,205" : "120,200,255"},${o})`;
         c.fillRect(cx + x1 * R * k - r / 2, cy - y1 * R * k - r / 2, r, r);
       }
     }
@@ -404,6 +409,7 @@ all(".lt").forEach((cv) => {
     size();
     calm && draw(0);
   });
+  addEventListener("rifah-theme", () => draw(calm ? 0 : performance.now()));
   if (calm) return draw(0);
   addEventListener(
     "pointermove",

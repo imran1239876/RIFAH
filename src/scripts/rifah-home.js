@@ -18,7 +18,7 @@ window.IMG = {
   e5: "/rifah/e5.webp",
   e6: "/rifah/e6.webp",
   hall: "/rifah/hall.webp",
-  logo: "/rifah/logo.png",
+  logo: "/rifah/logo.webp",
   p45: "/rifah/p45.webp",
   p46: "/rifah/p46.webp",
   p47: "/rifah/p47.webp",
@@ -1020,6 +1020,7 @@ window.IMG = {
     sel = -1,
     city = -1,
     arcs = 0,
+    fit = () => {},
     draw = () => {};
   R.classList.add(gl ? "gl" : "nogl");
   if (gl) {
@@ -1048,24 +1049,24 @@ window.IMG = {
       "uniform float asp;const float D=3.4,K=2.2;vec4 cam(vec3 p){return vec4(p.x*K/asp,p.y*K,(D-p.z)*.1,D-p.z);}";
     const pts = pr(
       CAM +
-        `layout(location=0)in vec3 a;layout(location=1)in vec3 b;layout(location=2)in vec3 id;uniform mat3 Ra,Rb;uniform vec3 Oa,Ob;uniform float t,px,time,sel,city,mp,intro,nm,hr;out vec4 c;
+        `layout(location=0)in vec3 a;layout(location=1)in vec3 b;layout(location=2)in vec3 id;uniform mat3 Ra,Rb;uniform vec3 Oa,Ob;uniform float t,px,time,sel,city,mp,intro,nm,hr,lt;out vec4 c;
 void main(){float h=fract(sin(float(gl_VertexID)*12.9898)*43758.547),h2=fract(h*91.7),h3=fract(h*57.3);float k=clamp(t*1.7-h*.7,0.,1.);k=k*k*(3.-2.*k);vec3 A=Ra*a+Oa,B=Rb*b+Ob;vec3 p=mix(A,B,k);float s=sin(k*3.14159);p+=s*.5*vec3(sin(h*40.+time*.3),cos(h2*40.),h3-.2);p*=1.+(1.-intro)*(1.5+3.*h);p.xy+=.004*vec2(sin(time*.9+h*50.),cos(time*.8+h2*50.));gl_Position=cam(p);
 float on=mix(1.,.62,mp);float big=.6+h2*h2*1.7;vec3 warm=mix(vec3(1.,.62,.22),vec3(1.,.9,.68),h3),cool=mix(vec3(.3,.68,1.),vec3(.85,.95,1.),h3);vec3 col=mix(cool,warm,h>.45?1.:0.);
 float hub=id.z>.5?1.:0.,hid=id.z<-.5?1.:0.;col=mix(col,mix(vec3(.34,.6,1.),vec3(1.,.76,.36),hub),mp);big=mix(big,mix(.8,1.6,hub),mp);on=mix(on,mix(.8,1.1,hub)*(1.-hid),mp);
 if(hub>.5&&(sel>=0.||city>=0.)){bool m=city>=0.?abs(id.y-city)<.5:abs(id.x-sel)<.5;on=mix(on,m?1.15:.22,mp);big*=mix(1.,m?1.5:.7,mp);}
 on*=1.-.8*nm;on*=mix(1.,h2<.55?0.:.75,hr);
-float tw=.8+.2*sin(time*(1.+h*2.)+h2*30.);float fog=clamp(1.15-(3.4-p.z-2.3)*.32,.25,1.);c=vec4(col*tw*on,fog*intro);gl_PointSize=clamp(px*big*.0105*2.2/gl_Position.w*3.4/2.2,1.6,22.);}`,
-      `in vec4 c;out vec4 o;void main(){float d=length(gl_PointCoord-.5)*2.;float g=exp(-d*d*4.5)*.75+smoothstep(.42,.2,d);g*=smoothstep(1.,.75,d);vec3 r=c.rgb*g*c.a;o=vec4(r,0.);}`,
+float tw=.8+.2*sin(time*(1.+h*2.)+h2*30.);float fog=clamp(1.15-(3.4-p.z-2.3)*.32,.25,1.);c=vec4(col*tw*on,fog*intro);if(lt>.5){vec3 lc=mix(mix(vec3(.05,.31,.7),vec3(.12,.5,.92),h3),mix(vec3(.77,.09,.11),vec3(.87,.5,.05),h3),h>.62?1.:0.);lc=mix(lc,mix(vec3(.36,.58,.86),vec3(.77,.09,.11),hub),mp);c=vec4(lc,min(1.,tw*on)*fog*intro);}gl_PointSize=clamp(px*big*.0105*2.2/gl_Position.w*3.4/2.2,1.6,22.);}`,
+      `in vec4 c;uniform float lt;out vec4 o;void main(){float d=length(gl_PointCoord-.5)*2.;float g=exp(-d*d*4.5)*.75+smoothstep(.42,.2,d);g*=smoothstep(1.,.75,d);float a=min(1.,g*c.a);o=lt>.5?vec4(c.rgb*a,a):vec4(c.rgb*g*c.a,0.);}`,
     );
     const fac = pr(
       CAM +
         `layout(location=0)in vec3 p;layout(location=1)in vec4 uvq;layout(location=2)in vec2 sh;out vec4 v;out vec2 s;void main(){v=uvq;s=sh;gl_Position=cam(p);}`,
-      `in vec4 v;in vec2 s;uniform sampler2D tx;out vec4 o;void main(){vec2 q=abs(v.zw)-vec2(.8,1.)+.16;float d=length(max(q,0.))-.16;float a=smoothstep(.015,-.015,d)*s.y;vec3 c=texture(tx,v.xy).rgb*s.x+vec3(.02,.05,.13)*(1.-s.x);c=mix(c,vec3(.75,.9,1.)*s.x,smoothstep(-.045,-.025,d)*.8);o=vec4(c*a,a);}`,
+      `in vec4 v;in vec2 s;uniform float lt;uniform sampler2D tx;out vec4 o;void main(){vec2 q=abs(v.zw)-vec2(.8,1.)+.16;float d=length(max(q,0.))-.16;float a=smoothstep(.015,-.015,d)*s.y;vec3 c=texture(tx,v.xy).rgb*s.x+mix(vec3(.02,.05,.13),vec3(.9,.95,1.),lt)*(1.-s.x);c=mix(c,mix(vec3(.75,.9,1.)*s.x,vec3(1.),lt),smoothstep(-.045,-.025,d)*.8);o=vec4(c*a,a);}`,
     );
     const lin = pr(
       CAM +
         `layout(location=0)in vec3 a;layout(location=1)in vec2 k;uniform mat3 Ra;uniform vec3 Oa;out vec2 v;out float z;void main(){v=k;vec3 p=Ra*a+Oa;z=p.z;gl_Position=cam(p);}`,
-      `in vec2 v;in float z;uniform float time,al,arc;uniform vec3 col;out vec4 o;void main(){float g=arc>.5?.35+1.1*exp(-40.*pow(fract(v.x-time*.35-v.y)-.5,2.)):clamp(z*.5+.55,.08,1.);o=vec4(col*g*al,0.);}`,
+      `in vec2 v;in float z;uniform float time,al,arc,lt;uniform vec3 col;out vec4 o;void main(){float g=arc>.5?.35+1.1*exp(-40.*pow(fract(v.x-time*.35-v.y)-.5,2.)):clamp(z*.5+.55,.08,1.);float a=min(1.,g*al*.8);o=lt>.5?vec4(col*a,a):vec4(col*g*al,0.);}`,
     );
     const vao = () => {
         const v = gl.createVertexArray();
@@ -1287,7 +1288,8 @@ float tw=.8+.2*sin(time*(1.+h*2.)+h2*30.);float fog=clamp(1.15-(3.4-p.z-2.3)*.32
         L = mob ? 14 : pb[2] + 30,
         Rr = W - (mob ? 14 : 24),
         t = mob ? bx(".map", "h2")[3] + 8 : 100,
-        b = mob ? bx(".map", "label")[1] - 8 : innerHeight - 24;
+        b = mob ? bx(".map", "#q")[1] - 12 : innerHeight - 24;
+      G.lab = !mob || b - t > 200;
       G.ms = Math.min(
         (((Rr - L) / W) * 2 * hw) / 2.5,
         (((b - t) / H) * 2 * HH) / 2.66,
@@ -1297,6 +1299,16 @@ float tw=.8+.2*sin(time*(1.+h*2.)+h2*30.);float fog=clamp(1.15-(3.4-p.z-2.3)*.32
         (1 - (t + b) / H) * HH - 0.19 * G.ms,
         0,
       ];
+      /* phones: the word and the ring share the room above the last heading */
+      const ht = 76,
+        hb = bx(".end", "h2")[1] - 14,
+        k = Math.min(1, (hb - ht) / (W * 0.46)),
+        mid = (ht + hb) / 2,
+        wy = (px, z) => ((1 - (2 * px) / H) * (3.4 + z)) / 2.2;
+      G.es = hw * 0.84 * k;
+      G.ek = k;
+      G.ey = wy(mid - W * 0.12 * k, 0);
+      G.er = wy(mid + W * 0.13 * k, 0.4);
     };
     const conf = (k) =>
       k == 0
@@ -1308,8 +1320,8 @@ float tw=.8+.2*sin(time*(1.+h*2.)+h2*30.);float fog=clamp(1.15-(3.4-p.z-2.3)*.32
           : k == 1
             ? { s: G.ns, o: [0, G.ny, 0] }
             : {
-                s: mob ? hw * 0.84 : Math.min(hw * 0.6, 0.92),
-                o: [0, 0.83, 0],
+                s: mob ? G.es : Math.min(hw * 0.6, 0.92),
+                o: [0, mob ? G.ey : 0.83, 0],
               };
     const rt = (k, T) =>
       k == 0
@@ -1415,7 +1427,8 @@ float tw=.8+.2*sin(time*(1.+h*2.)+h2*30.);float fog=clamp(1.15-(3.4-p.z-2.3)*.32
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.enable(gl.BLEND);
-      gl.blendFunc(gl.ONE, gl.ONE);
+      gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+      const lt = R.dataset.theme == "light" ? 1 : 0;
       if (a == 0 && t < 0.5) {
         gl.useProgram(lin.p);
         gl.bindVertexArray(LV);
@@ -1425,7 +1438,9 @@ float tw=.8+.2*sin(time*(1.+h*2.)+h2*30.);float fog=clamp(1.15-(3.4-p.z-2.3)*.32
         gl.uniform1f(lin.u.time, T);
         gl.uniform1f(lin.u.arc, 0);
         gl.uniform1f(lin.u.al, 0.75 * intro ** 4 * (1 - t * 2));
-        gl.uniform3f(lin.u.col, 0.3, 0.62, 1);
+        gl.uniform1f(lin.u.lt, lt);
+        if (lt) gl.uniform3f(lin.u.col, 0.35, 0.58, 0.9);
+        else gl.uniform3f(lin.u.col, 0.3, 0.62, 1);
         gl.drawArrays(gl.LINES, 0, LN);
       }
       if (mp > 0.55 && arcs.n) {
@@ -1439,7 +1454,9 @@ float tw=.8+.2*sin(time*(1.+h*2.)+h2*30.);float fog=clamp(1.15-(3.4-p.z-2.3)*.32
         gl.uniform1f(lin.u.time, T);
         gl.uniform1f(lin.u.arc, 1);
         gl.uniform1f(lin.u.al, ((mp - 0.55) / 0.45) * 0.75);
-        gl.uniform3f(lin.u.col, 1, 0.68, 0.28);
+        gl.uniform1f(lin.u.lt, lt);
+        if (lt) gl.uniform3f(lin.u.col, 0.77, 0.09, 0.11);
+        else gl.uniform3f(lin.u.col, 1, 0.68, 0.28);
         gl.drawArrays(gl.LINES, 0, arcs.n);
       }
       gl.useProgram(pts.p);
@@ -1464,6 +1481,7 @@ float tw=.8+.2*sin(time*(1.+h*2.)+h2*30.);float fog=clamp(1.15-(3.4-p.z-2.3)*.32
       $("bn").style.opacity = nm;
       gl.uniform1f(u.hr, a == 0 ? 1 - t : 0);
       gl.uniform1f(u.intro, intro);
+      gl.uniform1f(u.lt, lt);
       gl.drawArrays(gl.POINTS, 0, N);
       /* faces */
       if (cur >= 0.2 && hv >= 0) {
@@ -1473,7 +1491,7 @@ float tw=.8+.2*sin(time*(1.+h*2.)+h2*30.);float fog=clamp(1.15-(3.4-p.z-2.3)*.32
       }
       if (ready && Math.abs(cur - 2) > 0.02) {
         const al = [1, 0, 0, 1],
-          sz = [mob ? 0.125 : 0.122, 0.24, 0.3, mob ? 0.1 : 0.14],
+          sz = [mob ? 0.125 : 0.122, 0.24, 0.3, mob ? 0.1 * G.ek : 0.14],
           R3 = (k) =>
             k == 3
               ? rot(0.2, T * 0.12)
@@ -1487,17 +1505,17 @@ float tw=.8+.2*sin(time*(1.+h*2.)+h2*30.);float fog=clamp(1.15-(3.4-p.z-2.3)*.32
           mb = R3(b) || Rb,
           oa =
             a == 3
-              ? [0, ca.o[1] - (mob ? 0.3 : 0.4), mob ? -0.4 : -1]
+              ? [0, mob ? G.er : ca.o[1] - 0.4, mob ? -0.4 : -1]
               : a == 1
                 ? [0, 0, 0]
                 : ca.o,
           ob =
             b == 3
-              ? [0, cb.o[1] - (mob ? 0.3 : 0.4), mob ? -0.4 : -1]
+              ? [0, mob ? G.er : cb.o[1] - 0.4, mob ? -0.4 : -1]
               : b == 1
                 ? [0, 0, 0]
                 : cb.o,
-          rs = mob ? Math.min(0.8, hw * 0.42) : 0.86,
+          rs = mob ? Math.min(0.8, hw * 0.42) * G.ek : 0.86,
           sa = a == 0 ? ca.s : a == 3 ? rs : 1,
           sb = b == 0 ? cb.s : b == 3 ? rs : 1;
         for (let i = 0; i < F; i++) {
@@ -1605,6 +1623,7 @@ float tw=.8+.2*sin(time*(1.+h*2.)+h2*30.);float fog=clamp(1.15-(3.4-p.z-2.3)*.32
         gl.bindBuffer(gl.ARRAY_BUFFER, FB);
         gl.bufferSubData(gl.ARRAY_BUFFER, 0, FD);
         gl.uniform1f(fac.u.asp, asp);
+        gl.uniform1f(fac.u.lt, lt);
         gl.bindTexture(gl.TEXTURE_2D, tx);
         gl.drawArrays(gl.TRIANGLES, 0, o / 9);
       }
@@ -1633,7 +1652,9 @@ float tw=.8+.2*sin(time*(1.+h*2.)+h2*30.);float fog=clamp(1.15-(3.4-p.z-2.3)*.32
               ? CH.map((x, i) => (x.s == sel && !x.far ? i : -1))
                   .filter((i) => i >= 0)
                   .filter((_, i, z) => i % Math.ceil(z.length / 6) == 0)
-              : labs;
+              : G.lab
+                ? labs
+                : [];
         const pl = [];
         LE.forEach((e, i) => {
           if (l[i] === undefined) {
@@ -1674,10 +1695,13 @@ float tw=.8+.2*sin(time*(1.+h*2.)+h2*30.);float fog=clamp(1.15-(3.4-p.z-2.3)*.32
     };
     size();
     arcs();
+    /* on phones the open panel leaves the map less room */
+    fit = () => mob && size();
     document.fonts.ready.then(() => {
       size();
       kick();
     });
+    addEventListener("rifah-theme", kick);
     addEventListener("scroll", kick, { passive: true });
     new ResizeObserver(() => {
       size();
@@ -1784,6 +1808,7 @@ float tw=.8+.2*sin(time*(1.+h*2.)+h2*30.);float fog=clamp(1.15-(3.4-p.z-2.3)*.32
       turn++;
       $("res").innerHTML = h ? bk + h : "";
       document.querySelector(".pan").classList.toggle("open", !!h);
+      fit();
       $("res").scrollTop = 0;
     };
   const nch = (s) => s.c.length + (s.c.length == 1 ? " chapter" : " chapters"),

@@ -8,6 +8,7 @@
  */
 import "@/styles/rifah-home.css";
 import "@/styles/rifah-pages.css";
+import "@/styles/rifah-themes.css";
 import Seo from "@/components/Seo.astro";
 import GoogleTagManager from "@/components/GoogleTagManager.astro";
 import ClickTracking from "@/components/ClickTracking.astro";
@@ -44,6 +45,24 @@ if (SITE.address) {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {
+      /* Set before anything is drawn, so the page never flashes the other version. */
+    }
+    <script is:inline>
+      (() => {
+        let t;
+        try {
+          t = localStorage.getItem("rifah-theme");
+        } catch {
+          /* storage is off */
+        }
+        if (t !== "light" && t !== "dark")
+          t = matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light";
+        document.documentElement.dataset.theme = t;
+      })();
+    </script>
     <link rel="icon" type="image/webp" href="/rifah/icon.webp" />
     {SITE.gtmId && <GoogleTagManager id={SITE.gtmId} />}
     {/* Preview: remove noindex when RIFAH approves the site for launch. */}
