@@ -565,8 +565,8 @@
     grid-template-columns: minmax(0, 1fr);
     gap: 34px;
   }
-  .lead4[aria-label="Events"] div {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .lead4 + .evs {
+    padding-top: 16px;
   }
   .pf label {
     max-width: none;

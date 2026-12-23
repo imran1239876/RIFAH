@@ -394,3 +394,16 @@
 [data-theme="dark"] .top img.dk {
   display: block;
 }
+
+/* phones: the opening runs into the page without a line across it */
+@media (max-width: 720px) {
+  :root[data-theme] body .lead4 + section,
+  :root[data-theme] body .lead4 div,
+  :root[data-theme] body .sh.mid {
+    background: none;
+  }
+  :root[data-theme="dark"] body .lead4 a:not([aria-current]) {
+    background: var(--card);
+    box-shadow: inset 0 0 0 1px #34528c;
+  }
+}
