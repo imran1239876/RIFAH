@@ -81,5 +81,6 @@ export const peopleRing = (people: Person[]): string =>
 export const photoRing = (ids: number[]): string =>
   `<div class="ring pho" aria-hidden="true">${ids.map((id) => `<figure><img src="/rifah/events/${id}.webp" alt="" width="840" height="560" draggable="false"></figure>`).join("")}</div>`;
 
+/** One person: the portrait, then a plate with the name and role below it. */
 export const personCard = (p: Person): string =>
-  `<li class="pc" data-in data-tilt><span><img src="/rifah/team/${p.img}.webp" alt="${esc(p.name)}" width="440" height="550" loading="lazy"></span><h3>${esc(p.name)}</h3>${p.role ? `<p>${esc(p.role)}</p>` : ""}</li>`;
+  `<li class="pc" data-in><span><img src="/rifah/team/${p.img}.webp" alt="${esc(p.name)}" width="440" height="550" loading="lazy"></span><div><h3>${esc(p.name)}</h3>${p.role ? `<p>${esc(p.role)}</p>` : ""}</div></li>`;

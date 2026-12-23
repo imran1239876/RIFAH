@@ -21,7 +21,7 @@ if (!calm) {
   );
   all("[data-in]").forEach((el) => {
     if (el.getBoundingClientRect().top < innerHeight) return;
-    el.style.setProperty("--d", [...el.parentNode.children].indexOf(el) % 4);
+    el.style.setProperty("--d", [...el.parentNode.children].indexOf(el) % 8);
     el.classList.add("wait");
     seen.observe(el);
   });
@@ -468,6 +468,29 @@ if (tabs.length) {
   });
   pick(fromHash() || tabs[0]);
   addEventListener("hashchange", () => fromHash() && pick(fromHash()));
+}
+
+/* ---------- member slider ---------- */
+const track = document.querySelector(".pg"),
+  arrows = document.querySelector(".par");
+if (track && arrows) {
+  const [back, next] = arrows.children;
+  const mark = () => {
+    const end = track.scrollWidth - track.clientWidth;
+    arrows.classList.toggle("on", end > 8);
+    back.disabled = track.scrollLeft < 8;
+    next.disabled = track.scrollLeft > end - 8;
+  };
+  const go = (way) => {
+    const card = track.children[0].offsetWidth + 20;
+    const step = Math.max(1, Math.floor(track.clientWidth / card) - 2) * card;
+    track.scrollBy({ left: way * step, behavior: calm ? "auto" : "smooth" });
+  };
+  back.onclick = () => go(-1);
+  next.onclick = () => go(1);
+  track.addEventListener("scroll", mark, { passive: true });
+  addEventListener("resize", mark);
+  mark();
 }
 
 /* ---------- questions ---------- */
