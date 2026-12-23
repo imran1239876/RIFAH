@@ -1,5 +1,5 @@
 import content from "./content.json" with { type: "json" };
-import { brief, esc, hero, peopleRing, spotlight, type Page } from "./parts.ts";
+import { brief, esc, hero, peopleRing, portraits, type Page } from "./parts.ts";
 
 export const groups = content.leadership;
 
@@ -25,6 +25,6 @@ export function leadership(slug: string): Page {
       text: g.text,
       visual: peopleRing(g.people),
     })}
-<section class="sc ppl w" id="people"><h2 class="sr">${esc(g.title)}</h2><nav class="tb4" aria-label="Our Leadership">${tabs}</nav>${spotlight(g.people, g.title)}</section>`,
+<section class="sc ppl w" id="people"><div class="side"><h2>${esc(g.title)}</h2><nav class="tb4" aria-label="Our Leadership">${tabs}</nav></div>${portraits(g.people, g.title)}</section>`,
   };
 }
