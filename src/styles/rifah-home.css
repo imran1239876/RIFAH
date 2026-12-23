@@ -239,11 +239,11 @@ footer {
 .top nav a.on::after {
   transform: none;
 }
-.top nav a:last-child {
+.top nav > a:last-child {
   padding-left: clamp(16px, 1.9vw, 30px);
   border-left: 1px solid #c3d0e2;
 }
-.top nav a:last-child::after {
+.top nav > a:last-child::after {
   left: clamp(16px, 1.9vw, 30px);
 }
 .top .b {
@@ -1641,7 +1641,7 @@ footer svg {
   color: #fff;
   transform: translateY(-3px);
 }
-@media (max-width: 1180px) {
+@media (max-width: 1259px) {
   #m {
     display: block;
     height: 48px;
@@ -1678,7 +1678,7 @@ footer svg {
     transform: none;
   }
   .top nav a,
-  .top nav a:last-child {
+  .top nav > a:last-child {
     font-size: 18px;
     padding: 12px 0;
     line-height: 28px;

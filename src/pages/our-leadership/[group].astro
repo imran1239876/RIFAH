@@ -1,0 +1,10 @@
+---
+import RifahPage from "@/components/rifah/RifahPage.astro";
+import { groups, leadership } from "@/components/rifah/pages/leadership.ts";
+
+export function getStaticPaths() {
+  return groups.map((g) => ({ params: { group: g.slug } }));
+}
+---
+
+<RifahPage {...leadership(Astro.params.group)} />

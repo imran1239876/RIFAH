@@ -1,0 +1,16 @@
+---
+/** An inside page of the RIFAH site, built from one of the page templates. */
+import RifahLayout from "@/layouts/RifahLayout.astro";
+import type { Page } from "./pages/parts.ts";
+
+type Props = Page;
+const { title, description, path, body } = Astro.props;
+---
+
+<RifahLayout title={title} description={description} path={path}>
+  <div class="bg"></div>
+  <main id="top"><Fragment set:html={body} /></main>
+  <script>
+    import "@/scripts/rifah-pages.js";
+  </script>
+</RifahLayout>

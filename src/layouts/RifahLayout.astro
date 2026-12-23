@@ -1,0 +1,69 @@
+---
+/**
+ * Wraps every RIFAH page: head, header, footer and click tracking.
+ *
+ * It is used instead of BaseLayout because the RIFAH design has its own
+ * header, footer and styles, and Tailwind's reset would change them. SEO,
+ * schema, GTM and click tracking are the same shared parts BaseLayout uses.
+ */
+import "@/styles/rifah-home.css";
+import "@/styles/rifah-pages.css";
+import Seo from "@/components/Seo.astro";
+import GoogleTagManager from "@/components/GoogleTagManager.astro";
+import ClickTracking from "@/components/ClickTracking.astro";
+import { header } from "@/components/rifah/pages/header.ts";
+import footer from "@/components/rifah/footer.html?raw";
+import { Schema } from "astro-seo-schema";
+import type { WithContext, Organization } from "schema-dts";
+import { SITE } from "@/config";
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Path of the page, used to mark it in the menu. */
+  path?: string;
+}
+const { title, description, path = "/" } = Astro.props;
+
+const organization: WithContext<Organization> = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": new URL("#business", SITE.url).href,
+  name: SITE.name,
+  url: SITE.url,
+  description: SITE.description,
+  telephone: SITE.telephone,
+};
+if (SITE.address) {
+  organization.address = { "@type": "PostalAddress", ...SITE.address };
+}
+---
+
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/webp" href="/rifah/icon.webp" />
+    {SITE.gtmId && <GoogleTagManager id={SITE.gtmId} />}
+    {/* Preview: remove noindex when RIFAH approves the site for launch. */}
+    <Seo title={title} description={description} noindex />
+    <Schema item={organization} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap"
+    />
+    <slot name="head" />
+  </head>
+  <body>
+    <Fragment set:html={header(path)} />
+    <slot />
+    <Fragment set:html={footer} />
+    <script>
+      import "@/scripts/rifah-menu.js";
+    </script>
+    <ClickTracking />
+  </body>
+</html>

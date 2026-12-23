@@ -1,5 +1,7 @@
 import { getCollection } from "astro:content";
 import { SITE } from "@/config";
+import { groups } from "@/components/rifah/pages/leadership.ts";
+import { services } from "@/components/rifah/pages/services.ts";
 
 /**
  * llms.txt — a plain-text/markdown map of the site for AI answer engines.
@@ -17,6 +19,13 @@ export async function GET() {
 
   const keyPages = [
     ["Home", "/"],
+    ["About us", "/about-us"],
+    ...groups.map((g) => [g.title, `/our-leadership/${g.slug}`] as const),
+    ["Our Services", "/our-services"],
+    ...services.map((s) => [s.title, `/our-services/${s.slug}`] as const),
+    ["Our Presence", "/states"],
+    ["Membership Plans", "/membership-plans"],
+    ["FAQ", "/faqs"],
     ["Blog", "/blog"],
     ["Contact", "/contact"],
   ] as const;
