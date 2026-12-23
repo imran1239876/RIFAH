@@ -59,6 +59,8 @@ export function hero(o: {
   trail?: [string, string][];
   sub?: string;
   text: string[];
+  /** Ready-made HTML between the text and the buttons. */
+  extra?: string;
   acts?: string;
   shape?: string;
   visual?: string;
@@ -68,7 +70,7 @@ export function hero(o: {
   const trail = [["/", "Home"] as [string, string], ...(o.trail ?? [])]
     .map(([href, label]) => `<a href="${href}">${esc(label)}</a>`)
     .join("<i>/</i>");
-  return `<section class="sh w${o.short ? " mid" : ""}"><canvas class="lt" data-shape="${o.shape ?? ""}" aria-hidden="true"></canvas><div class="hx"><nav class="cr" aria-label="Breadcrumb">${trail}<i>/</i><span aria-current="page">${esc(o.title)}</span></nav><h1>${esc(o.title)}</h1>${o.sub ? `<p class="su">${esc(o.sub)}</p>` : ""}${o.text.map((t) => `<p class="lead">${esc(t)}</p>`).join("")}${o.acts ? `<div class="acts">${o.acts}</div>` : ""}</div>${o.short ? "" : `<div class="sv">${o.visual ?? ""}</div>`}</section>`;
+  return `<section class="sh w${o.short ? " mid" : ""}"><canvas class="lt" data-shape="${o.shape ?? ""}" aria-hidden="true"></canvas><div class="hx"><nav class="cr" aria-label="Breadcrumb">${trail}<i>/</i><span aria-current="page">${esc(o.title)}</span></nav><h1>${esc(o.title)}</h1>${o.sub ? `<p class="su">${esc(o.sub)}</p>` : ""}${o.text.map((t) => `<p class="lead">${esc(t)}</p>`).join("")}${o.extra ?? ""}${o.acts ? `<div class="acts">${o.acts}</div>` : ""}</div>${o.short ? "" : `<div class="sv">${o.visual ?? ""}</div>`}</section>`;
 }
 
 /** Event photos that turn slowly in a ring. */

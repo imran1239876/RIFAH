@@ -17,6 +17,13 @@ const LEADERSHIP: [string, string][] = [
   ["/our-leadership/department-heads", "Head of Departments"],
 ];
 
+const EVENTS: [string, string][] = [
+  ["/events", "Events"],
+  ["/events/upcoming-events", "Upcoming Events"],
+  ["/events/past-events", "Past Events"],
+  ["/events/events-calendar", "Calendar Events"],
+];
+
 const SERVICES: [string, string][] = [
   ["/our-services", "Our Services"],
   ["/our-services/business-consulting", "Business Consulting"],
@@ -37,5 +44,5 @@ export function header(current = "/"): string {
     const [first, ...rest] = items as [[string, string], ...[string, string][]];
     return `<div class="dd">${link(first[0], first[1] + CARET, on)}<div class="dm"><div>${rest.map(([href, label]) => link(href, label)).join("")}</div></div></div>`;
   };
-  return `<header class="top"><a href="${home ? "#top" : "/"}"><img src="/rifah/logo.png" alt="RIFAH Chamber of Commerce and Industry" width="181" height="60"></a><nav id="n" aria-label="Main">${group(ABOUT)}${group(LEADERSHIP)}${link("/states", "Our Presence", path === "/states" ? ' class="on"' : "")}${section("events", "Events")}${section("stories", "Stories")}${group(SERVICES)}${section("blogs", "Blogs")}<a href="https://rifah.org/user/login">Sign In</a></nav><a class="b" href="${home ? "#plans" : "/membership-plans"}">Get Membership</a><button id="m" aria-expanded="false" aria-controls="n">Menu</button></header>`;
+  return `<header class="top"><a href="${home ? "#top" : "/"}"><img src="/rifah/logo.png" alt="RIFAH Chamber of Commerce and Industry" width="181" height="60"></a><nav id="n" aria-label="Main">${group(ABOUT)}${group(LEADERSHIP)}${link("/states", "Our Presence", path === "/states" ? ' class="on"' : "")}${group(EVENTS)}${section("stories", "Stories")}${group(SERVICES)}${section("blogs", "Blogs")}<a href="https://rifah.org/user/login">Sign In</a></nav><a class="b" href="${home ? "#plans" : "/membership-plans"}">Get Membership</a><button id="m" aria-expanded="false" aria-controls="n">Menu</button></header>`;
 }
